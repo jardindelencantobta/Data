@@ -24,22 +24,28 @@ Paso 1 - Ubicar el formulario
   CONFIRMACIÓN: formulario abierto y se ven los controles Teléfono, Celular, Correo y Dirección.
 
   RESULTADO PASO 1 (01/12/2026): los datos de contacto están en una forma reutilizable, usada en varias formas.
-  DEFINICIÓN DEL USUARIO (01/12/2026): Teléfono fijo, Celular, Correo electrónico y Dirección de residencia deben ser OBLIGATORIOS, tal cual lo solicitado.
+  DEFINICIÓN DEL USUARIO (01/12/2026): Teléfono fijo, Celular y Dirección de residencia deben ser OBLIGATORIOS. Correo electrónico NO puede quedar obligatorio.
+  HALLAZGO (01/12/2026): la forma reutilizable de la entidad Afiliado tiene dos acciones sin nombre que se compensan entre sí:
+    1. Si Celular está vacío -> Teléfono obligatorio = Sí; si no -> Teléfono obligatorio = No.
+    2. Si Teléfono está vacío -> Celular obligatorio = Sí; si no -> Celular obligatorio = No.
+    Con esto basta un solo número para continuar, y por eso el teléfono fijo queda opcional cuando hay celular.
 
 Paso 2 - Eliminar las acciones que quitan la obligatoriedad
-  - Abrir la forma reutilizable > "Acciones y validaciones" > pestaña Acciones: eliminar la acción "si Celular tiene valor, Teléfono no obligatorio" y cualquier otra acción que cambie la obligatoriedad de Teléfono fijo, Celular, Correo o Dirección.
+  - Abrir la forma reutilizable (entidad Afiliado) > "Acciones y validaciones" > pestaña Acciones: eliminar con el ícono de papelera las dos acciones del hallazgo y pulsar Guardar.
+  - Revisar la pestaña Validaciones por si alguna regla afecta Teléfono, Celular o Dirección.
   - Como las acciones y validaciones aplican por forma, revisar también las formas de actividad que incluyen la forma reutilizable y eliminar allí las acciones sobre esos cuatro controles.
-  CONFIRMACIÓN: ninguna acción modifica la obligatoriedad de los cuatro campos (forma reutilizable y formas que la contienen).
+  CONFIRMACIÓN: ninguna acción modifica la obligatoriedad de Teléfono, Celular o Dirección (forma reutilizable y formas que la contienen).
 
-Paso 3 - Marcar los cuatro campos como obligatorios
-  - En la forma reutilizable, seleccionar cada control (Teléfono fijo, Celular, Correo electrónico, Dirección de residencia) > propiedades básicas > Requerido = Sí. Guardar.
+Paso 3 - Marcar los tres campos como obligatorios
+  - En la forma reutilizable, seleccionar cada control (Teléfono fijo, Celular, Dirección de residencia) > propiedades básicas > Requerido = Sí. Guardar.
+  - Correo electrónico se deja como NO obligatorio.
   - Al ser forma reutilizable, el cambio aplica en todas las formas que la usan.
   - Si en algún proceso que usa la forma no deben ser obligatorios, en lugar de "Sí" usar Requerido > Expresión con Me.Case.ProcessDefinition.Name == "NombreDelProceso" para limitarlo.
-  CONFIRMACIÓN: los cuatro campos aparecen como obligatorios en la forma reutilizable.
+  CONFIRMACIÓN: Teléfono, Celular y Dirección obligatorios; Correo no obligatorio.
 
 Paso 4 - Probar en Desarrollo
-  - Radicar dejando vacío cada uno de los cuatro campos (uno a la vez): Bizagi no deja continuar y marca el campo.
-  - Radicar con los cuatro campos diligenciados: la solicitud llega al final sin rechazo.
+  - Radicar dejando vacío Teléfono, Celular o Dirección (uno a la vez): Bizagi no deja continuar y marca el campo.
+  - Radicar con los tres diligenciados y sin correo: la solicitud llega al final sin rechazo.
   - Repetir para certificados.
   CONFIRMACIÓN: ambos casos se comportan así.
 
