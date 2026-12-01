@@ -58,6 +58,7 @@ Paso 4 - Revisar la configuración del botón Siguiente
   - Debe estar como "Siguiente" (con validaciones). Si está como "Siguiente sin validaciones", cambiarlo a "Siguiente". Si es un botón personalizado con expresión, la acción final debe ser "Siguiente", no "Siguiente sin validaciones".
   - Confirmar también que Teléfono, Celular y Dirección no estén ocultos ni en solo lectura en esa actividad.
   CONFIRMACIÓN: acción configurada del botón Siguiente (captura) y, si se cambió, a qué valor.
+  AVANCE PASO 4 (01/12/2026): confirmado que Teléfono, Celular y Dirección tienen la validación de obligatorios. Pendiente: acción configurada del botón Siguiente.
 
 Paso 5 - Regla que bloquea Siguiente (respaldo en el servidor)
   - Asistente > 4. Reglas de negocio > Acciones de actividad > actividad de radicación > "Al salir" > nueva Expresión:
