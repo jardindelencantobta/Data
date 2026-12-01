@@ -94,19 +94,36 @@ Paso 2 - Crear el perfil si hace falta
   - Si el rol lo tienen usuarios distintos a Admin de oficina / Líder de atención presencial: Studio > Vista experta > Organización > Roles > crear "Corrección de radicaciones" y asignarlo a los usuarios autorizados.
   CONFIRMACIÓN: rol asignado solo a los usuarios autorizados.
 
-Paso 3 - Habilitar la corrección
-  - Crear la opción "Corregir datos de radicación" lanzada desde el caso (Acciones / Action Launcher), con las pantallas de datos de beneficiarios, información personal e invalidez en modo editable.
-  - Una regla al finalizar guarda los valores corregidos en el caso y deja registro (fecha, usuario, campo, valor anterior y nuevo).
-  CONFIRMACIÓN: corrección funcionando en Desarrollo.
+Paso 3 - Agrupar los campos que se pueden corregir
+  - Asistente > 3. Definir formas > formas de radicación: pantallas de datos de beneficiarios, información personal e invalidez.
+  - Agrupar en un panel (o grupo) por pantalla los campos corregibles: fecha de siniestro, fecha de nacimiento, nombres, género, tipo y número de documento de beneficiarios, fecha de estructuración y origen de la invalidez.
+  CONFIRMACIÓN: campos agrupados en cada pantalla.
 
-Paso 4 - Restringir al rol
-  - Asistente > 7. Portal de trabajo > Seguridad / Autorización: solo el rol del Paso 1 o 2 puede usar la opción.
-  CONFIRMACIÓN: con el rol se ve la opción; sin el rol no.
+Paso 4 - Condicionar la edición al rol (función de Bizagi)
+  - Bizagi tiene la función Me.Case.WorkingCredential.IsInRole("NombreRol"), que devuelve verdadero si el usuario que está trabajando el caso tiene ese rol y falso si no.
+  - Seleccionar cada panel del Paso 3 > propiedades básicas > Editable > "Expresión" y escribir:
 
-Paso 5 - Pruebas con el usuario y Producción
-  - Corregir cada tipo de dato y verificar el registro de cambios.
-  - Despliegue a Producción y comunicación a oficinas.
-  CONFIRMACIÓN: aprobación del usuario y validación en Producción.
+      Me.Case.WorkingCredential.IsInRole("NombreRolAdminOficina") || Me.Case.WorkingCredential.IsInRole("NombreRolLiderAtencion")
+
+    (Si se creó un rol único en el Paso 2, usar solo ese: Me.Case.WorkingCredential.IsInRole("CorreccionRadicaciones")).
+  - Usar el nombre interno del rol (Name), no el nombre visible. Si el nombre cambia, la condición deja de funcionar.
+  - Resultado: el usuario con el rol ve los campos editables; cualquier otro usuario los ve en solo lectura.
+  - No mezclar en esos mismos controles reglas de editabilidad de "Acciones y validaciones" con esta expresión (Bizagi advierte que la combinación falla en ejecución).
+  CONFIRMACIÓN: expresión aplicada en todos los paneles.
+
+Paso 5 - Control en el servidor y registro de cambios
+  - Asistente > 4. Reglas de negocio > Acciones de actividad > "Al salir" de las actividades de radicación: si el usuario NO tiene el rol y alguno de esos campos cambió, detener con CHelper.ThrowValidationError("Solo el Admin de oficina o el Líder de atención presencial puede corregir estos datos.").
+  - En la misma regla, cuando el usuario SÍ tiene el rol y hubo cambios, guardar un registro: fecha, usuario (Me.Case.WorkingCredential.FullName), campo, valor anterior y valor nuevo.
+  CONFIRMACIÓN: regla creada en Desarrollo.
+
+Paso 6 - Pruebas
+  - Con un usuario con el rol: puede modificar los campos y queda el registro.
+  - Con un usuario sin el rol: los campos aparecen en solo lectura.
+  CONFIRMACIÓN: ambos casos correctos.
+
+Paso 7 - Pruebas con el usuario y Producción
+  - Despliegue a Pruebas, aprobación del usuario, despliegue a Producción y comunicación a oficinas.
+  CONFIRMACIÓN: validación en Producción.
 
 ============================================================
 BZ-04  RADICACIONES: FORMATOS PRECARGADOS
