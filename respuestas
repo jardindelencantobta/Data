@@ -59,11 +59,15 @@ Paso 4 - Revisar la configuración del botón Siguiente
   - Confirmar también que Teléfono, Celular y Dirección no estén ocultos ni en solo lectura en esa actividad.
   CONFIRMACIÓN: acción configurada del botón Siguiente (captura) y, si se cambió, a qué valor.
   AVANCE PASO 4 (01/12/2026): confirmado que Teléfono, Celular y Dirección tienen la validación de obligatorios. Pendiente: acción configurada del botón Siguiente.
+  UBICACIÓN (01/12/2026): proceso Incapacidades, tarea "Actualizar información afiliado", forma de actividad frm_Actualizar_información_afiliado.
+    Formas anidadas: frm_r_gen_infoGeneral_inc (Información general) e IN_ActualizarDatosAfiliado (forma reutilizable con Información personal y de contacto).
+    Los botones se revisan en frm_Actualizar_información_afiliado > cinta "Botones de la forma".
 
 Paso 5 - Regla que bloquea Siguiente (respaldo en el servidor)
   - Asistente > 4. Reglas de negocio > Acciones de actividad > actividad de radicación > "Al salir" > nueva Expresión:
 
       var faltantes = "";
+      // Regla en la tarea "Actualizar información afiliado" (proceso Incapacidades)
       var tel = Me.getXPath("<ruta del Teléfono fijo>");
       var cel = Me.getXPath("<ruta del Celular>");
       var dir = Me.getXPath("<ruta de la Dirección de residencia>");
