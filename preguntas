@@ -1,22 +1,24 @@
-Eres un experto en la herramienta de BIZAGI, requerimos solucionar o realizar ajustes en la herramienta, vas a nombrar cada una de las solicitudes y adicional generars un paso a paso detallado de la solucion, no avanzamos de paso sin confirmar que el paso actual quedo ajustado
+Tiene la sigueite expresion
 
-•	Incapacidades: Cuando se realiza radicación de solicitud de incapacidades por primera vez o certificados, Bizagi solicita diligenciar datos de contacto como Teléfono fijo, celular, correo electrónico y dirección de residencia (los cuales no están marcados como campos obligatorios) si no se diligencia puntualmente el campo de teléfono fijo el aplicativo deja continuar con el siguiente paso, pero al final rechaza la solicitud y debe volverse a ingresar desde ceros.
-Se genera solicitud a la mesa de servicio de Bizagi, se está a la espera de la respuesta 
 
-2026-11-11= Ya se soluciono el inconveniente de guardar ahora se debe de proceder con el ajuste, esta es la recomendación dada por el fabricante, “En relación con el campo "Teléfono" en el portal de trabajo, le explicamos que aparece como no obligatorio debido a que existe una configuración en las acciones y validaciones del formulario que establece el campo como "No obligatorio" cuando el campo "Celular" contiene un valor.”
+//Si el creador es del area de servicios (PQR) y tiene rol representante no puede editar
 
-•	Asesorías: Bizagi permite generar actualización de datos del afiliado directamente desde el aplicativo, actualmente el soporte de dicha actualización es el formato de actualización de datos ADM-GCI-FOR-009 v.21. ya que Bizagi al tratarse de una asesoría no genera ningún documento que soporte la actualización, mientras que en las radicaciones si arroja formato de solicitud con los datos que se actualizaron del cliente.
-Aquí se debe generar el documento, con datos precargados extraídos de la consulta, solicitar documento – Formulario Atención Afiliado – asesoría afiliado 1.2
-2026-11-11= ADM-GCI-FOR-009 v.21.docx, formato de solicitud de actualización, este lo expide Bizagi, cuando se genera una asesoría de pensión y se actualice la información del afiliado, se genere un documento similar al formato de actualización, al finalizar de la asesoría se debe de tener una opción para generar el documento con los datos actualizados, para que el afiliado lo pueda firmar. Verificar si existe el Word o en caso contrario validar la construcción 
+//CHelper.trace(sFileName, "MarcarInconsistencias1");
 
-•	Radicaciones: Cuando por error humano en Bizagi se registra de manera errada datos como Fecha de siniestro, fecha de nacimiento, nombres, genero, tipo y número de documento de los beneficiarios, información de invalidez como fecha de estructuración, origen de la invalidez; se debe ingresar un caso a mesa de servicio para poder realizar la corrección, en promedio TI tarda de 2 a 5 días.
-Se debe confirmar que roles y/o usuarios podrán hacer los cambios, validar si requiere firma del afiliado por actualización “Corrección” de datos, validar si requiere aprobación del jefe inmediato, validar con el equipo de TI como hace el proceso de actualización
-2026-11-11= ROL es únicamente de admin de oficina y/o líder de atención presencial, confirmar el rol que tiene Yenifer Banoy y que usuarios cuentan con ese rol, para evitar ampliación de permisos o en caso contrario crear perfil. No se requiere firma y/o aprobación del afiliado. Pantalla datos de los beneficiaros, información personal, invalidez 
+if((<CAT_M_AI_Incapacidad.IDInformacionGeneral.Usuariocreador.idArea.areaName> == "ServiciosPQR") &&
+<exists(CAT_M_AI_Incapacidad.IDInformacionGeneral.Usuariocreador.Roles[roleName = 'Representante'])> )
+{
 
-•	Radicaciones: Actualmente todos los formatos de los distintos tramites de pensión, excepto el formato de solicitud de pensión, deben diligenciarse de manera independiente y manual por parte del cliente.
-Imprimir formato con datos precargados para que el afiliado, cuales son los archivos en Word y cuales se reemplazarían o si son nuevos
-2026-11-11= se generará lista de los documentos con los campos que se deben pre diligenciar desde Bizagi
+	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = false;
+}
+else
+{
+	//de lo contrario si
+	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = true;
+}
 
-•	El sistema de Bizagi no permite la modificación de los datos ingresados por el representante de oficinas en la asesorías y radicaciones
-Que datos son los que requieren modificar, que formularios, que usuarios y/o roles, requiere aprobación del jefe inmediato, autorización del afiliado, validar si existe un rol que lo pueda hacer 
-2026-11-11= ROL es únicamente de admin de oficina y/o líder de atención presencial, se retira 
+y necesitamos es por roles incluso tengo el listado de los roles, no podemos dejar la edicion de los campos abiertos para todo el mundo
+
+
+este seria el rol que vamos a utilizar
+Administrador de consultas inconsistencias
