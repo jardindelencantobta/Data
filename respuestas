@@ -6,7 +6,7 @@ REGLA DE TRABAJO
 - Rutas: Bizagi Studio > Asistente de procesos (2 Modelo de datos, 3 Formas, 4 Reglas de negocio, 7 Portal de trabajo).
 
 TABLERO
-BZ-01 Incapacidades: teléfono fijo ................ EN CURSO - Paso 1
+BZ-01 Incapacidades: teléfono fijo ................ EN CURSO - Paso 2 (Paso 1 confirmado: forma reutilizable)
 BZ-02 Asesorías: documento de actualización ......... Pendiente
 BZ-03 Radicaciones: corrección de datos por rol ..... Pendiente
 BZ-04 Radicaciones: formatos precargados ............ Pendiente (espera lista de documentos)
@@ -23,6 +23,14 @@ Paso 1 - Ubicar el formulario
   - Si los datos de contacto están en una forma reutilizable, abrir esa forma.
   CONFIRMACIÓN: formulario abierto y se ven los controles Teléfono, Celular, Correo y Dirección.
 
+  RESULTADO PASO 1 (01/12/2026): los datos de contacto están en una forma reutilizable.
+
+Paso 1A - Ver dónde se usa la forma reutilizable
+  - Un cambio en la forma reutilizable aplica en TODAS las formas y procesos que la incluyen (por ejemplo asesorías u otras radicaciones), no solo en incapacidades.
+  - Revisar en Studio qué formas la incluyen (opción de dependencias / "dónde se usa" de la forma, o revisando las formas de los procesos que capturan datos de contacto).
+  - Las acciones y validaciones aplican por cada forma: la acción del fabricante puede estar en la forma reutilizable o en la forma de la actividad que la contiene. Revisar ambas.
+  CONFIRMACIÓN: lista de formas/procesos que usan la forma reutilizable y en cuál está la acción.
+
 Paso 2 - Ajustar la acción indicada por el fabricante
   - En la cinta del diseñador de formas: "Acciones y validaciones" > pestaña Acciones.
   - Ubicar la acción con condición "Celular tiene valor" que cambia "Teléfono" a No obligatorio.
@@ -31,7 +39,8 @@ Paso 2 - Ajustar la acción indicada por el fabricante
 
 Paso 3 - Marcar Teléfono como obligatorio
   - Seleccionar el control Teléfono > propiedades básicas > Requerido = Sí.
-  - Repetir los pasos 2 y 3 en todas las formas donde aparece el bloque de contacto (incapacidades primera vez y certificados).
+  - Si la forma reutilizable solo la usan incapacidades y certificados: marcar Requerido = Sí directamente en la forma reutilizable.
+  - Si la usan otros procesos: no marcarlo fijo; usar Requerido > Expresión con una condición que solo aplique a incapacidades/certificados (por ejemplo, según el proceso o el tipo de solicitud del caso), para no volverlo obligatorio en los demás procesos.
   - Guardar.
   CONFIRMACIÓN: en todas las formas Teléfono aparece como obligatorio.
 
@@ -140,4 +149,4 @@ Paso 4 - Pruebas con el usuario y despliegue a Producción.
   CONFIRMACIÓN: aprobación y validación en Producción.
 
 ============================================================
-SIGUIENTE ACCIÓN: BZ-01, Paso 1 (ubicar el formulario de datos de contacto).
+SIGUIENTE ACCIÓN: BZ-01, Paso 1A (ver dónde se usa la forma reutilizable).
