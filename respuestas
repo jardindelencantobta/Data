@@ -6,11 +6,12 @@ Solución: en la forma reutilizable IN_ActualizarDatosAfiliado, cambiar "Requeri
 Paso A - Nombre interno del proceso de Incapacidades
   - Bizagi Studio > proceso Incapacidades > propiedades del proceso > copiar el Nombre (Name), no el nombre visual.
   CONFIRMACIÓN: nombre interno del proceso.
+  RESULTADO PASO A (01/12/2026): proceso "Atención incapacidades" v1.1, nombre interno = AtencionIncapacidades.
 
 Paso B - Requerido por expresión en la forma reutilizable
   - Abrir IN_ActualizarDatosAfiliado > seleccionar Teléfono > Propiedades > Básicas > Requerido > Expresión:
 
-      Me.Case.ProcessDefinition.Name == "<NombreInternoProcesoIncapacidades>"
+      Me.Case.ProcessDefinition.Name == "AtencionIncapacidades"
 
   - Repetir en Celular y Dirección de residencia. Correo electrónico sin cambios (no obligatorio).
   - Las dos acciones de Acciones y validaciones siguen DESHABILITADAS (no mezclar acciones y expresiones sobre la obligatoriedad del mismo control).
