@@ -1,32 +1,216 @@
-RESPUESTA: Ajuste de los modelos de roles con la forma de solicitud de Colfondos
+RESPUESTA: Ajustes en BIZAGI - solicitudes y paso a paso de solución
 
-Lo que se tomó del archivo "preguntas":
-- Los roles se crean en Entra ID / AD como 9 grupos, uno por módulo y permiso:
-  HB_Requisiciones_ver / _aprobar / _config
-  HB_Compras_ver / _aprobar / _config
-  HB_Presupuesto_ver / _aprobar / _config
-- La hoja de asignación usa: Nombre Completo, Correo, SOEID, Cargo, Rol, VP. El Rol es el nombre del grupo.
-- Se requiere una hoja que explique cómo se crean los roles y permisos desde el AD.
+REGLA DE TRABAJO
+- Se avanza un paso a la vez. Al final de cada paso hay una "CONFIRMACIÓN": no se pasa al siguiente hasta confirmar que el paso quedó ajustado.
+- Todos los cambios se hacen primero en Desarrollo (Bizagi Studio), se prueban en Pruebas y luego se despliegan a Producción con el paquete de despliegue, bajo control de cambios.
+- Antes de modificar: hacer check-out de los objetos en Studio (si el proyecto es colaborativo) y respaldo del proyecto.
+- Las rutas de menú corresponden a Bizagi Studio (Asistente de procesos: 2 Modelo de datos, 3 Formas, 4 Reglas de negocio, 5 Participantes, 6 Integración, 7 Portal de trabajo). Pueden variar levemente según la versión instalada.
 
-Archivos actualizados en la carpeta "Modelos de permisos":
+============================================================
+TABLERO DE SEGUIMIENTO
+============================================================
+Código  | Solicitud                                                    | Estado      | Paso actual
+BZ-01   | Incapacidades: validación del teléfono fijo                  | En curso    | Paso 1
+BZ-02   | Asesorías: documento de actualización de datos (FOR-009)     | Pendiente   | Paso 1
+BZ-03   | Radicaciones: corrección de datos por rol autorizado         | Pendiente   | Paso 1
+BZ-04   | Radicaciones: formatos de trámites con datos precargados     | Pendiente   | Paso 1 (espera lista de documentos)
+BZ-05   | Modificación de datos en asesorías y radicaciones            | Retirada    | -
 
-1. Creacion_roles_Entra_ID_HandelBay.xlsx (NUEVO, consolidado de los 3 módulos)
-   - Hoja "Creación de roles en AD": los 9 grupos con módulo, permiso, efecto en HandelBay (user_module_access), tipo de grupo, membresía, asignación a la aplicación empresarial, valor enviado en el token, y columnas para propietario del grupo y aprobador de altas (por diligenciar).
-   - Procedimiento de 8 pasos: creación de grupos, asignación a la aplicación SSO, configuración del claim de grupos, entrega del mapeo al proveedor, altas, bajas y recertificación.
-   - Hoja "Solicitudes de acceso": una fila por solicitud con N° solicitud, fecha, tipo (Alta/Modificación/Baja), Nombre Completo, Correo, SOEID, Cargo, VP y Empresa, y una columna por permiso de cada módulo (Ver, Aprobar, Configurar) donde se marca X.
-     Se calculan solos los grupos HB_ a asignar y una validación (Aprobar y Configurar del mismo módulo, o Aprobar/Configurar sin Ver).
+============================================================
+BZ-01  INCAPACIDADES: VALIDACIÓN DEL TELÉFONO FIJO
+============================================================
+Problema: al radicar incapacidades o certificados por primera vez, los datos de contacto no son obligatorios en pantalla. Si no se diligencia el teléfono fijo, el formulario deja continuar, pero al final la solicitud se rechaza y debe ingresarse desde cero.
+Causa confirmada por el fabricante: una acción del formulario deja "Teléfono" como no obligatorio cuando "Celular" tiene valor. El rechazo ocurre después, en otro punto del proceso que sí exige el teléfono fijo.
+Objetivo: que la regla de pantalla y la regla del final sean la misma, y que el error se muestre en el paso donde se capturan los datos, no al final.
 
-2. Modelo_permisos_Requisiciones.xlsx, Modelo_permisos_Compras.xlsx, Modelo_permisos_Presupuestos.xlsx
-   - Nueva hoja "Creación de roles en AD" con los 3 grupos del módulo.
-   - "Mapeo Entra ID" ahora indica a qué grupos HB_ se agrega a una persona según su rol de negocio (ej. Aprobador de compras = HB_Compras_ver, HB_Compras_aprobar).
-   - "Solicitudes de acceso" con el mismo formato, solo con las columnas Ver, Aprobar y Configurar del módulo.
+Paso 1 - Definir la regla de negocio
+  - Decidir con el dueño del proceso (Atención / Incapacidades) cuál es la regla correcta:
+    Opción A (recomendada): basta con Celular O Teléfono fijo; el fijo es opcional si hay celular.
+    Opción B: Teléfono fijo siempre obligatorio.
+  - Definir también si correo y dirección de residencia son obligatorios.
+  CONFIRMACIÓN: regla aprobada por el dueño del proceso (opción A o B y lista de campos obligatorios).
 
-Ajuste posterior:
-- Se retiraron del modelo los niveles Oficial, Teniente y Capitán, por ser referencias propias del proveedor. Los permisos quedan solo como Ver, Aprobar y Configurar por módulo (los 9 grupos HB_).
-- Las acciones operativas (crear requisición, generar OC, registrar recepción, etc.) se asumen incluidas en Ver. Confirmar con el proveedor.
+Paso 2 - Reproducir el error en Desarrollo o Pruebas
+  - Radicar una incapacidad de prueba con celular y SIN teléfono fijo, hasta que se rechace.
+  - Anotar: número de caso, actividad donde se rechaza y mensaje mostrado.
+  - En el Portal de trabajo, revisar el detalle del caso (actividades y flujo) para ver en qué actividad o compuerta se desvía.
+  CONFIRMACIÓN: se sabe exactamente en qué actividad y con qué mensaje se rechaza.
 
-Otras recomendaciones:
-- Quien esté en _aprobar o _config debe estar también en _ver.
-- No anidar grupos: la asignación de aplicaciones en Entra ID no hereda miembros de grupos anidados.
-- Enviar en el token el Object ID del grupo y solo los grupos asignados a la aplicación.
-- Confirmar con el proveedor cuánto tarda en aplicarse una baja (próximo inicio de sesión o SCIM).
+Paso 3 - Ubicar la acción del formulario
+  - Bizagi Studio > Asistente de procesos > 3. Definir formas > actividad de captura de datos de contacto.
+  - En el diseñador de formas, botón "Acciones y validaciones" (Actions & Validations) en la cinta.
+  - Ubicar la acción que cambia "Requerido" de Teléfono cuando Celular tiene valor. Anotar nombre, condición y acción.
+  - Revisar si hay formas reutilizables con los mismos controles (la acción puede estar en varias formas).
+  CONFIRMACIÓN: acción identificada (captura de pantalla de la condición y la acción).
+
+Paso 4 - Ubicar la regla que rechaza la solicitud
+  - Revisar, en la actividad identificada en el Paso 2:
+    a. Asistente > 4. Reglas de negocio > Acciones de actividad (al entrar, al guardar, al salir) y validaciones de la actividad.
+    b. Expresiones de las compuertas (gateways) que envían a rechazo.
+    c. Asistente > 6. Integración: interfaces que envían el teléfono a otro sistema y exigen el dato.
+    d. Biblioteca de reglas reutilizadas por esas expresiones.
+  - Si no se encuentra, activar las trazas de reglas e interfaces en el ambiente de Pruebas y repetir el caso del Paso 2.
+  CONFIRMACIÓN: regla o interfaz que exige el teléfono fijo identificada (nombre y fragmento de código o mapeo).
+
+Paso 5 - Ajustar la regla del final según la decisión del Paso 1
+  - Opción A: modificar la validación para que acepte fijo vacío cuando hay celular. Si una interfaz exige el campo, definir qué se envía (celular o vacío) con el equipo del sistema destino.
+  - Opción B: dejar la regla del final y pasar al Paso 6 para exigir el fijo desde pantalla.
+  CONFIRMACIÓN: regla ajustada en Desarrollo y revisada por un segundo desarrollador.
+
+Paso 6 - Ajustar el formulario para que coincida
+  - En "Acciones y validaciones":
+    Opción A: mantener la acción actual y agregar una VALIDACIÓN: si Celular está vacío Y Teléfono está vacío, mostrar "Debe registrar al menos un número de teléfono".
+    Opción B: eliminar la acción que quita la obligatoriedad y marcar Teléfono como requerido en las propiedades básicas del control.
+  - No mezclar acciones y expresiones para controlar el mismo comportamiento de un control (Bizagi advierte que la combinación suele fallar en ejecución).
+  CONFIRMACIÓN: formulario ajustado en Desarrollo.
+
+Paso 7 - Pruebas
+  - Casos mínimos: (1) celular sí, fijo no; (2) fijo sí, celular no; (3) ambos; (4) ninguno; (5) certificados; (6) radicación por primera vez y posterior.
+  - Resultado esperado: ningún caso se rechaza al final por teléfono; el caso 4 se detiene en pantalla con el mensaje (opción A).
+  CONFIRMACIÓN: pruebas aprobadas por el usuario funcional en ambiente de Pruebas.
+
+Paso 8 - Despliegue a Producción
+  - Generar el paquete de despliegue con los objetos modificados (formas, reglas, interfaces) e importarlo en Producción en la ventana aprobada.
+  - Repetir en Producción los casos 1 y 4.
+  CONFIRMACIÓN: validación en Producción y cierre del caso con la mesa de servicio de Bizagi.
+
+============================================================
+BZ-02  ASESORÍAS: DOCUMENTO DE ACTUALIZACIÓN DE DATOS (ADM-GCI-FOR-009 v.21)
+============================================================
+Problema: en las asesorías se pueden actualizar datos del afiliado, pero Bizagi no genera ningún soporte; hoy se usa el formato ADM-GCI-FOR-009 v.21 diligenciado aparte. En las radicaciones sí se genera el formato con los datos actualizados.
+Objetivo: al finalizar una asesoría de pensión con datos actualizados, tener una opción para generar el documento con los datos precargados para firma del afiliado.
+Pantalla: Formulario Atención Afiliado - asesoría afiliado 1.2.
+Funcionalidad de Bizagi a usar: Plantillas de documentos (Document Templates), que generan Word, Excel, texto o PDF con datos del caso, de forma manual (botón Generar) o automática (expresión).
+
+Paso 1 - Verificar si ya existe la plantilla
+  - En Studio, abrir la forma de radicación que hoy genera el formato de solicitud con datos actualizados.
+  - Ubicar el control de Plantilla de documento y descargar la plantilla Word que usa (Asistente de configuración > Plantilla).
+  - Comparar esa plantilla con ADM-GCI-FOR-009 v.21.
+  CONFIRMACIÓN: se decide si se reutiliza la plantilla de radicaciones o se construye una nueva desde el FOR-009.
+
+Paso 2 - Definir el contenido del documento
+  - Con Gestión de Calidad / Atención: confirmar versión vigente del FOR-009 y lista de campos a precargar (datos personales, contacto, dirección, etc.).
+  - Por cada campo, identificar el atributo de Bizagi (XPath) desde el que se toma el dato, partiendo de la consulta del afiliado.
+  - Definir si se muestran solo los datos nuevos o también los anteriores, y si va espacio para firma y huella.
+  CONFIRMACIÓN: tabla campo del formato -> atributo de Bizagi aprobada.
+
+Paso 3 - Preparar la plantilla
+  - Crear la plantilla .docx a partir del FOR-009 (logo, código y versión del formato).
+  - Si se va a generar en PDF, la plantilla Word no puede contener códigos de campo (field codes).
+  CONFIRMACIÓN: plantilla .docx revisada por Calidad.
+
+Paso 4 - Saber cuándo hubo actualización de datos
+  - Verificar si la asesoría ya marca que se actualizaron datos. Si no, crear un atributo booleano (ej. DatosActualizados) en la entidad del proceso de asesoría y asignarlo en la regla que guarda la actualización.
+  CONFIRMACIÓN: el atributo queda en verdadero solo cuando hubo actualización.
+
+Paso 5 - Agregar el control al formulario
+  - Asistente > 3. Definir formas > forma de cierre de la asesoría (asesoría afiliado 1.2).
+  - Agregar el control de Plantilla de documento, definir su fuente de datos y, en el Asistente de configuración, cargar la plantilla, mapear los campos y elegir el formato de salida (PDF recomendado para firma).
+  - En propiedades avanzadas, mostrar el botón "Generar".
+  - En "Acciones y validaciones": hacer visible el control solo si DatosActualizados = verdadero.
+  CONFIRMACIÓN: el botón aparece solo cuando hubo actualización.
+
+Paso 6 - Pruebas
+  - Asesoría sin cambios de datos (no aparece el botón); con cambios (aparece y genera el documento con los datos correctos); varias actualizaciones en el mismo caso.
+  - Verificar que el documento queda guardado en el caso y se puede descargar e imprimir.
+  CONFIRMACIÓN: pruebas aprobadas por el usuario funcional.
+
+Paso 7 - Despliegue y uso
+  - Desplegar a Producción. Comunicar a oficinas el nuevo procedimiento (generar, imprimir, firmar y cargar el documento firmado si aplica).
+  - Definir si el documento firmado se carga de nuevo al caso y en qué control.
+  CONFIRMACIÓN: validación en Producción.
+
+============================================================
+BZ-03  RADICACIONES: CORRECCIÓN DE DATOS POR ROL AUTORIZADO
+============================================================
+Problema: cuando por error humano se registran mal datos (fecha de siniestro, fecha de nacimiento, nombres, género, tipo y número de documento de beneficiarios, fecha de estructuración y origen de la invalidez), se debe abrir un caso a mesa de servicio y TI tarda de 2 a 5 días.
+Decisiones ya tomadas (11/11/2026): solo el rol de Admin de oficina y/o Líder de atención presencial; no se requiere firma ni aprobación del afiliado. Pantallas: datos de beneficiarios, información personal e invalidez.
+Solución propuesta: una opción "Corregir datos de radicación" disponible solo para ese rol, que muestre los campos permitidos, pida el motivo y deje trazabilidad del valor anterior y el nuevo.
+
+Paso 1 - Revisar el rol actual
+  - Portal de trabajo > Administración > Usuarios: buscar a Yenifer Banoy y anotar sus roles.
+  - Listar todos los usuarios que tienen ese rol (desde la administración de usuarios o con una consulta de TI a la base de Bizagi).
+  - Decidir: si el rol solo lo tienen administradores de oficina y líderes de atención presencial, se reutiliza. Si lo tienen otros usuarios, crear un rol nuevo (ej. "Corrector de radicaciones") para no ampliar permisos.
+  CONFIRMACIÓN: rol definido y lista de usuarios aprobada por el dueño del proceso.
+
+Paso 2 - Definir el alcance de la corrección
+  - Lista exacta de campos corregibles por pantalla (beneficiarios, información personal, invalidez).
+  - En qué estados del caso se permite corregir (ej. no después de liquidación o pago).
+  - Si la corrección debe reenviar datos a otros sistemas (integraciones) o recalcular algo.
+  CONFIRMACIÓN: alcance aprobado (campos, estados permitidos e integraciones afectadas).
+
+Paso 3 - Crear el rol (solo si el Paso 1 lo requiere)
+  - Studio > Vista experta > Organización > Roles: crear el rol.
+  - Portal de trabajo > Administración > Usuarios: asignarlo a los usuarios aprobados.
+  CONFIRMACIÓN: rol creado y asignado solo a los usuarios aprobados.
+
+Paso 4 - Crear la tabla de trazabilidad
+  - Asistente > 2. Modelo de datos: entidad "Historial de correcciones" relacionada con el caso: fecha, usuario, campo, valor anterior, valor nuevo y motivo.
+  CONFIRMACIÓN: entidad creada.
+
+Paso 5 - Construir la opción de corrección
+  - Recomendado: un proceso corto "Corrección de datos de radicación" lanzado desde el caso (Acciones / Action Launcher), con una forma que muestra los valores actuales y permite editar solo los campos del Paso 2, con motivo obligatorio.
+  - Al finalizar, una regla (Asistente > 4. Reglas de negocio) copia los valores nuevos al caso original y registra cada cambio en el historial.
+  - Alternativa más simple: hacer editables esos campos en la actividad de radicación solo para el rol, con "Acciones y validaciones" o expresiones. Solo sirve mientras el caso esté en esa actividad.
+  CONFIRMACIÓN: opción construida en Desarrollo y revisada.
+
+Paso 6 - Restringir el acceso
+  - Asistente > 7. Portal de trabajo > Seguridad / Autorización: permitir iniciar la corrección solo al rol del Paso 1. Bizagi solo muestra la acción a quien tiene permiso de crear ese proceso.
+  - Verificar con un usuario sin el rol que no ve la opción.
+  CONFIRMACIÓN: prueba de acceso positiva (con rol) y negativa (sin rol).
+
+Paso 7 - Pruebas
+  - Corregir cada tipo de campo, en estados permitidos y no permitidos; verificar el historial y que el caso continúa normal.
+  CONFIRMACIÓN: pruebas aprobadas por el usuario funcional.
+
+Paso 8 - Despliegue y procedimiento
+  - Desplegar a Producción, actualizar el procedimiento de atención y comunicar que estas correcciones ya no van a mesa de servicio.
+  - Definir revisión periódica del historial de correcciones (control).
+  CONFIRMACIÓN: validación en Producción.
+
+============================================================
+BZ-04  RADICACIONES: FORMATOS DE TRÁMITES CON DATOS PRECARGADOS
+============================================================
+Problema: todos los formatos de trámites de pensión, excepto la solicitud de pensión, los diligencia el cliente a mano y por separado.
+Objetivo: imprimir los formatos con datos precargados desde Bizagi.
+Estado (11/11/2026): el negocio generará la lista de documentos con los campos a prediligenciar.
+
+Paso 1 - Recibir el inventario de formatos
+  - Por cada formato: código, versión, trámite en el que se usa, archivo Word actual y campos a precargar.
+  - Marcar si es un formato existente que se reemplaza o uno nuevo.
+  CONFIRMACIÓN: inventario entregado y aprobado.
+
+Paso 2 - Mapear campos a atributos de Bizagi
+  - Por cada campo, el atributo (XPath) del caso de radicación. Marcar los campos que no existen en el modelo de datos.
+  CONFIRMACIÓN: mapeo completo; campos faltantes definidos (se agregan o se dejan para diligenciar a mano).
+
+Paso 3 - Priorizar
+  - Empezar por los 2 o 3 formatos más usados para validar el esquema y luego seguir con el resto.
+  CONFIRMACIÓN: orden de construcción aprobado.
+
+Paso 4 - Preparar las plantillas
+  - Convertir cada formato a plantilla .docx (sin códigos de campo si se genera en PDF), conservando código y versión.
+  CONFIRMACIÓN: plantillas revisadas por Calidad.
+
+Paso 5 - Configurar la generación
+  - En la forma de radicación, agregar un control de Plantilla de documento con varias plantillas y una condición por tipo de trámite, para que solo se generen los formatos que aplican.
+  - Botón "Generar" visible para el usuario de oficina; salida en PDF para impresión y firma.
+  CONFIRMACIÓN: generación correcta por tipo de trámite en Desarrollo.
+
+Paso 6 - Pruebas
+  - Un caso por tipo de trámite: verificar que salen los formatos correctos y los datos precargados coinciden con el caso.
+  CONFIRMACIÓN: pruebas aprobadas por el usuario funcional.
+
+Paso 7 - Despliegue
+  - Desplegar a Producción por lotes (según la priorización del Paso 3) y retirar los formatos manuales reemplazados.
+  CONFIRMACIÓN: validación en Producción por lote.
+
+============================================================
+BZ-05  MODIFICACIÓN DE DATOS EN ASESORÍAS Y RADICACIONES
+============================================================
+Estado: RETIRADA (11/11/2026). La definición del rol (Admin de oficina y/o Líder de atención presencial) se atiende dentro de BZ-03.
+
+============================================================
+SIGUIENTE ACCIÓN
+============================================================
+BZ-01, Paso 1: confirmar la regla de negocio del teléfono (Opción A: celular o fijo; Opción B: fijo siempre obligatorio) y qué otros datos de contacto son obligatorios.
