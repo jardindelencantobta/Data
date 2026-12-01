@@ -1,3 +1,32 @@
+PRIORIDAD ACTUAL (01/12/2026): la validación por rol (R_CON_INC) queda para después.
+Primero: Teléfono fijo, Celular y Dirección de residencia obligatorios SOLO al radicar una incapacidad. En los demás procesos que usan la forma reutilizable no deben ser obligatorios.
+
+Solución: en la forma reutilizable IN_ActualizarDatosAfiliado, cambiar "Requerido" de cada campo de "Sí" a una EXPRESIÓN que solo sea verdadera en el proceso de Incapacidades.
+
+Paso A - Nombre interno del proceso de Incapacidades
+  - Bizagi Studio > proceso Incapacidades > propiedades del proceso > copiar el Nombre (Name), no el nombre visual.
+  CONFIRMACIÓN: nombre interno del proceso.
+
+Paso B - Requerido por expresión en la forma reutilizable
+  - Abrir IN_ActualizarDatosAfiliado > seleccionar Teléfono > Propiedades > Básicas > Requerido > Expresión:
+
+      Me.Case.ProcessDefinition.Name == "<NombreInternoProcesoIncapacidades>"
+
+  - Repetir en Celular y Dirección de residencia. Correo electrónico sin cambios (no obligatorio).
+  - Las dos acciones de Acciones y validaciones siguen DESHABILITADAS (no mezclar acciones y expresiones sobre la obligatoriedad del mismo control).
+  - Guardar.
+  CONFIRMACIÓN: los tres campos con Requerido por expresión.
+
+Paso C - Probar
+  - Radicación de incapacidad con alguno de los tres campos vacío: no deja continuar.
+  - Otro proceso que use la forma reutilizable con los tres campos vacíos: deja continuar.
+  CONFIRMACIÓN: ambos casos correctos.
+
+Paso D - Respaldo en el servidor (opcional, recomendado)
+  - Regla "Al salir" en la tarea de radicación de Incapacidades con CHelper.ThrowValidationError (ver BZ-01, Paso 5 en el historial, commit d7697c2). Al estar en una tarea del proceso de Incapacidades, solo aplica ahí.
+
+Punto a confirmar: antes del cambio, en los otros procesos las dos acciones deshabilitadas exigían al menos un número (Teléfono o Celular). Con la solución, en esos procesos ninguno de los dos queda obligatorio. Confirmar si eso es lo esperado.
+
 RESPUESTA: Edición de datos del afiliado en Incapacidades solo por rol
 Rol autorizado: "Administrador de consultas inconsistencias"
 
