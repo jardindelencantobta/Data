@@ -30,10 +30,10 @@ Paso 1 - Ubicar el formulario
     2. Si Teléfono está vacío -> Celular obligatorio = Sí; si no -> Celular obligatorio = No.
     Con esto basta un solo número para continuar, y por eso el teléfono fijo queda opcional cuando hay celular.
 
-Paso 2 - Eliminar las acciones que quitan la obligatoriedad
-  - Abrir la forma reutilizable (entidad Afiliado) > "Acciones y validaciones" > pestaña Acciones: eliminar con el ícono de papelera las dos acciones del hallazgo y pulsar Guardar.
+Paso 2 - Deshabilitar las acciones que quitan la obligatoriedad
+  - Abrir la forma reutilizable (entidad Afiliado) > "Acciones y validaciones" > pestaña Acciones: DESHABILITAR (no eliminar) las dos acciones del hallazgo y pulsar Guardar. Se deshabilitan para poder reactivarlas si se requiere volver atrás.
   - Revisar la pestaña Validaciones por si alguna regla afecta Teléfono, Celular o Dirección.
-  - Como las acciones y validaciones aplican por forma, revisar también las formas de actividad que incluyen la forma reutilizable y eliminar allí las acciones sobre esos cuatro controles.
+  - Como las acciones y validaciones aplican por forma, revisar también las formas de actividad que incluyen la forma reutilizable y deshabilitar allí las acciones sobre Teléfono, Celular o Dirección.
   CONFIRMACIÓN: ninguna acción modifica la obligatoriedad de Teléfono, Celular o Dirección (forma reutilizable y formas que la contienen).
 
 Paso 3 - Marcar los tres campos como obligatorios
@@ -148,4 +148,4 @@ Paso 4 - Pruebas con el usuario y despliegue a Producción.
   CONFIRMACIÓN: aprobación y validación en Producción.
 
 ============================================================
-SIGUIENTE ACCIÓN: BZ-01, Paso 2 (eliminar las acciones que quitan la obligatoriedad).
+SIGUIENTE ACCIÓN: BZ-01, Paso 2 (deshabilitar las acciones que quitan la obligatoriedad).
