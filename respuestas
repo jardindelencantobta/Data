@@ -1,197 +1,72 @@
-RESPUESTA: Ajustes en BIZAGI según lo solicitado por el usuario
-
-REGLA DE TRABAJO
-- Un paso a la vez. Cada paso termina con una CONFIRMACIÓN; no se avanza sin ella.
-- Cambios en Desarrollo (Bizagi Studio) -> Pruebas -> Producción, con paquete de despliegue y control de cambios.
-- Rutas: Bizagi Studio > Asistente de procesos (2 Modelo de datos, 3 Formas, 4 Reglas de negocio, 7 Portal de trabajo).
-
-TABLERO
-BZ-01 Incapacidades: datos de contacto obligatorios  EN CURSO - Paso 5 (Pasos 1 a 4 confirmados)
-BZ-02 Asesorías: documento de actualización ......... Pendiente
-BZ-03 Radicaciones: corrección de datos por rol ..... Pendiente
-BZ-04 Radicaciones: formatos precargados ............ Pendiente (espera lista de documentos)
-BZ-05 Modificación de datos ......................... Retirada (se atiende en BZ-03)
+RESPUESTA: Edición de datos del afiliado en Incapacidades solo por rol
+Rol autorizado: "Administrador de consultas inconsistencias"
 
 ============================================================
-BZ-01  INCAPACIDADES: TELÉFONO FIJO
+1. QUÉ HACE HOY LA EXPRESIÓN
 ============================================================
-Lo solicitado: que al radicar incapacidades o certificados por primera vez la solicitud no sea rechazada al final por falta de teléfono fijo. Ajuste según la recomendación del fabricante: la acción del formulario deja "Teléfono" como no obligatorio cuando "Celular" tiene valor; se debe ajustar para que el campo quede obligatorio y el usuario lo diligencie desde el inicio.
-
-Paso 1 - Ubicar el formulario
-  - Abrir el proyecto en Bizagi Studio (ambiente de Desarrollo) y hacer check-out del proceso.
-  - Asistente de procesos > 3. Definir formas > seleccionar la actividad donde se capturan los datos de contacto (radicación de incapacidades / certificados).
-  - Si los datos de contacto están en una forma reutilizable, abrir esa forma.
-  CONFIRMACIÓN: formulario abierto y se ven los controles Teléfono, Celular, Correo y Dirección.
-
-  RESULTADO PASO 1 (01/12/2026): los datos de contacto están en una forma reutilizable, usada en varias formas.
-  DEFINICIÓN DEL USUARIO (01/12/2026): Teléfono fijo, Celular y Dirección de residencia deben ser OBLIGATORIOS. Correo electrónico NO puede quedar obligatorio.
-  HALLAZGO (01/12/2026): la forma reutilizable de la entidad Afiliado tiene dos acciones sin nombre que se compensan entre sí:
-    1. Si Celular está vacío -> Teléfono obligatorio = Sí; si no -> Teléfono obligatorio = No.
-    2. Si Teléfono está vacío -> Celular obligatorio = Sí; si no -> Celular obligatorio = No.
-    Con esto basta un solo número para continuar, y por eso el teléfono fijo queda opcional cuando hay celular.
-
-Paso 2 - Deshabilitar las acciones que quitan la obligatoriedad
-  - Abrir la forma reutilizable (entidad Afiliado) > "Acciones y validaciones" > pestaña Acciones: DESHABILITAR (no eliminar) las dos acciones del hallazgo y pulsar Guardar. Se deshabilitan para poder reactivarlas si se requiere volver atrás.
-  - Revisar la pestaña Validaciones por si alguna regla afecta Teléfono, Celular o Dirección.
-  - Como las acciones y validaciones aplican por forma, revisar también las formas de actividad que incluyen la forma reutilizable y deshabilitar allí las acciones sobre Teléfono, Celular o Dirección.
-  CONFIRMACIÓN: ninguna acción modifica la obligatoriedad de Teléfono, Celular o Dirección (forma reutilizable y formas que la contienen).
-  RESULTADO PASO 2 (01/12/2026): acciones deshabilitadas y guardadas. CONFIRMADO.
-
-Paso 3 - Marcar los tres campos como obligatorios
-  - En la forma reutilizable, seleccionar cada control (Teléfono fijo, Celular, Dirección de residencia) > propiedades básicas > Requerido = Sí. Guardar.
-  - Correo electrónico se deja como NO obligatorio.
-  - Al ser forma reutilizable, el cambio aplica en todas las formas que la usan.
-  - Si en algún proceso que usa la forma no deben ser obligatorios, en lugar de "Sí" usar Requerido > Expresión con Me.Case.ProcessDefinition.Name == "NombreDelProceso" para limitarlo.
-  CONFIRMACIÓN: Teléfono, Celular y Dirección obligatorios; Correo no obligatorio.
-
-  RESULTADO PASO 3 (01/12/2026): campos marcados como obligatorios; los ajustes ya funcionan en el formulario.
-  NUEVO HALLAZGO (01/12/2026): al dar clic en Guardar no sale ningún mensaje, y al dar clic en Siguiente tampoco: el formulario deja continuar con los campos vacíos.
-  Por qué pasa en Bizagi:
-    - Guardar nunca valida campos obligatorios: solo guarda.
-    - Siguiente valida los obligatorios, las reglas "Al salir" y las Acciones y validaciones, SOLO si el botón está configurado como "Siguiente". Si está como "Siguiente sin validaciones" (o es un botón personalizado que ejecuta una expresión y luego avanza sin validar), deja pasar todo.
-    - Un campo obligatorio solo se valida si está visible y editable.
-  Lo solicitado: Guardar debe mostrar mensaje; Siguiente no debe dejar continuar.
-
-Paso 4 - Revisar la configuración del botón Siguiente
-  - Asistente > 3. Definir formas > abrir la forma de la ACTIVIDAD de radicación (no la reutilizable; los botones solo se configuran en formas de actividad).
-  - En la cinta, opción "Botones de formulario" (Form buttons): revisar la acción del botón Siguiente.
-  - Debe estar como "Siguiente" (con validaciones). Si está como "Siguiente sin validaciones", cambiarlo a "Siguiente". Si es un botón personalizado con expresión, la acción final debe ser "Siguiente", no "Siguiente sin validaciones".
-  - Confirmar también que Teléfono, Celular y Dirección no estén ocultos ni en solo lectura en esa actividad.
-  CONFIRMACIÓN: acción configurada del botón Siguiente (captura) y, si se cambió, a qué valor.
-  AVANCE PASO 4 (01/12/2026): confirmado que Teléfono, Celular y Dirección tienen la validación de obligatorios. Pendiente: acción configurada del botón Siguiente.
-  UBICACIÓN (01/12/2026): proceso Incapacidades, tarea "Actualizar información afiliado", forma de actividad frm_Actualizar_información_afiliado.
-    Formas anidadas: frm_r_gen_infoGeneral_inc (Información general) e IN_ActualizarDatosAfiliado (forma reutilizable con Información personal y de contacto).
-    Los botones se revisan en frm_Actualizar_información_afiliado > cinta "Botones de la forma".
-  RESULTADO PASO 4 (01/12/2026): la forma de actividad no tiene acciones ni validaciones configuradas. Se continúa con el Paso 5 (regla al salir), que bloquea Siguiente sin depender de la configuración del formulario.
-
-Paso 5 - Regla que bloquea Siguiente (respaldo en el servidor)
-  - Asistente > 4. Reglas de negocio > Acciones de actividad > proceso Incapacidades > tarea "Actualizar información afiliado" > pestaña "Al salir" > Agregar > Expresión:
-
-      var faltantes = "";
-      // Regla en la tarea "Actualizar información afiliado" (proceso Incapacidades)
-      var tel = Me.getXPath("<ruta del Teléfono fijo>");
-      var cel = Me.getXPath("<ruta del Celular>");
-      var dir = Me.getXPath("<ruta de la Dirección de residencia>");
-      if (tel == null || tel == "") { faltantes = faltantes + "Teléfono fijo. "; }
-      if (cel == null || cel == "") { faltantes = faltantes + "Celular. "; }
-      if (dir == null || dir == "") { faltantes = faltantes + "Dirección de residencia. "; }
-      if (faltantes != "")
-      {
-          CHelper.ThrowValidationError("Debe diligenciar los datos de contacto obligatorios: " + faltantes);
-      }
-
-  - Reemplazar cada <ruta ...> por el XPath del campo en la entidad Afiliado (usar el selector de atributos del editor de expresiones).
-  - ThrowValidationError al dar Siguiente detiene el proceso y muestra el mensaje.
-  CONFIRMACIÓN: regla creada; al dar Siguiente con un campo vacío sale el mensaje y no avanza.
-
-Paso 6 - Mensaje al dar clic en Guardar
-  - Misma actividad > Acciones de actividad > "Al guardar" > nueva Expresión con la misma lógica del Paso 5, pero usando CHelper.ThrowValidationAlert(...) para mostrar el aviso.
-  - Verificar en la prueba si con el aviso la información queda guardada. Si se requiere que Guardar NO guarde con campos vacíos, usar CHelper.ThrowValidationError(...) en su lugar.
-  CONFIRMACIÓN: al dar Guardar con un campo vacío sale el mensaje.
-
-Paso 7 - Probar en Desarrollo
-  - Dejar vacío Teléfono, Celular o Dirección (uno a la vez): Guardar muestra el mensaje; Siguiente muestra el mensaje y no avanza.
-  - Con los tres diligenciados y sin correo: Guardar sin mensaje; Siguiente avanza y la solicitud llega al final sin rechazo.
-  - Repetir para certificados.
-  CONFIRMACIÓN: todos los casos se comportan así.
-
-Paso 8 - Pruebas con el usuario
-  - Generar el paquete de despliegue con la forma reutilizable, la forma de la actividad y las reglas, e importarlo en Pruebas.
-  - El usuario funcional repite las pruebas del Paso 7.
-  CONFIRMACIÓN: aprobación del usuario.
-
-Paso 9 - Producción
-  - Desplegar en la ventana aprobada, repetir una radicación de prueba y cerrar el caso con la mesa de servicio de Bizagi.
-  CONFIRMACIÓN: funcionamiento correcto en Producción.
+- Revisa al USUARIO CREADOR del caso (Usuariocreador), no al usuario que está trabajando la tarea.
+- Si el creador es del área "ServiciosPQR" Y tiene el rol "Representante", deja BErroresEditables = false (no puede editar).
+- En cualquier otro caso deja BErroresEditables = true: TODOS los demás usuarios pueden editar.
+Problemas:
+  a. La edición queda abierta para todo el mundo, salvo un caso puntual.
+  b. Se evalúa al creador del caso. Si el caso lo crea alguien autorizado y lo trabaja otra persona, esa otra persona hereda el permiso (y al revés).
 
 ============================================================
-BZ-02  ASESORÍAS: DOCUMENTO DE ACTUALIZACIÓN DE DATOS
+2. EXPRESIÓN AJUSTADA (por rol del usuario que trabaja la tarea)
 ============================================================
-Lo solicitado: al finalizar una asesoría de pensión en la que se actualizaron datos del afiliado, tener una opción para generar un documento similar al ADM-GCI-FOR-009 v.21, con los datos precargados de la consulta, para que el afiliado lo firme. Pantalla: Formulario Atención Afiliado - asesoría afiliado 1.2. Verificar si existe el Word; si no, construirlo.
+Reemplazar el contenido de la expresión por:
 
-Paso 1 - Verificar si existe el Word
-  - En Studio, abrir la forma de radicación que hoy genera el formato de solicitud con datos actualizados, ubicar su control de Plantilla de documento y descargar la plantilla.
-  - Compararla con el ADM-GCI-FOR-009 v.21.
-  CONFIRMACIÓN: existe y se reutiliza, o no existe y se construye.
+//Solo el rol "Administrador de consultas inconsistencias" puede editar los datos del afiliado.
+//Se evalúa el usuario que está trabajando la tarea (WorkingCredential), no el creador del caso.
+//CHelper.trace(sFileName, "MarcarInconsistencias1");
 
-Paso 2 - Construir o ajustar la plantilla
-  - Plantilla .docx con el diseño del FOR-009 v.21 (código y versión) y las etiquetas de Bizagi en cada campo, tomados de los datos de la consulta del afiliado.
-  - Sin códigos de campo de Word, para poder generarla en PDF.
-  CONFIRMACIÓN: plantilla lista y revisada.
+if (Me.Case.WorkingCredential.IsInRole("<NombreInternoDelRol>"))
+{
+	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = true;
+}
+else
+{
+	//Cualquier otro usuario: solo lectura
+	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = false;
+}
 
-Paso 3 - Agregar la opción al final de la asesoría
-  - Asistente > 3. Definir formas > Formulario Atención Afiliado - asesoría afiliado 1.2.
-  - Agregar un control de Plantilla de documento, cargar la plantilla en su Asistente de configuración, mapear los campos, salida PDF y botón "Generar" visible.
-  CONFIRMACIÓN: el botón genera el documento en Desarrollo.
+Notas:
+- Me.Case.WorkingCredential.IsInRole(...) es una función de Bizagi que devuelve verdadero si el usuario actual tiene el rol y falso si no.
+- <NombreInternoDelRol> es el NOMBRE INTERNO del rol (el mismo tipo de valor que usa la expresión actual en roleName = 'Representante'), no el nombre visible "Administrador de consultas inconsistencias". Se consulta en Bizagi Studio > Vista experta > Organización > Roles > propiedad Nombre (Name).
+- Si más adelante se autorizan otros roles de la lista, se agregan con ||:
+    if (Me.Case.WorkingCredential.IsInRole("Rol1") || Me.Case.WorkingCredential.IsInRole("Rol2"))
+- Se elimina la condición del área ServiciosPQR y del rol Representante: con la regla nueva, nadie distinto del rol autorizado puede editar, así que esa excepción ya queda cubierta.
 
-Paso 4 - Mostrar la opción solo si hubo actualización
-  - Usar el dato que indica que se actualizaron datos en la asesoría (si no existe, crear un atributo Sí/No y asignarlo al guardar la actualización).
-  - "Acciones y validaciones": el control de plantilla visible solo cuando ese dato es Sí.
-  CONFIRMACIÓN: sin actualización no aparece; con actualización aparece.
+============================================================
+3. PASO A PASO (confirmar cada paso antes de seguir)
+============================================================
+Paso 1 - Nombre interno del rol
+  - Studio > Vista experta > Organización > Roles > "Administrador de consultas inconsistencias" > copiar el Nombre (Name).
+  - Portal de trabajo > Administración > Usuarios: verificar qué usuarios tienen ese rol.
+  CONFIRMACIÓN: nombre interno del rol y lista de usuarios con el rol.
+
+Paso 2 - Ubicar dónde se ejecuta la expresión
+  - Anotar en qué tarea y en qué momento está (Al entrar, Al guardar o Al salir) y qué controles usan BErroresEditables en su propiedad Editable.
+  - Importante: si la regla está "Al entrar", Bizagi la ejecuta una sola vez cuando el caso llega a la tarea. Si la tarea puede quedar asignada o reasignada a otro usuario, el valor calculado para el primero se queda guardado. En ese caso, poner la condición directamente en la propiedad Editable de los controles (Editable > Expresión: Me.Case.WorkingCredential.IsInRole("<NombreInternoDelRol>")) o ejecutar también la regla "Al guardar".
+  CONFIRMACIÓN: tarea, momento de ejecución y controles que dependen de BErroresEditables.
+
+Paso 3 - Aplicar la expresión ajustada
+  - Respaldar el texto actual (copiarlo en un archivo) y reemplazarlo por la expresión del punto 2 con el nombre interno del rol.
+  - Guardar.
+  CONFIRMACIÓN: expresión guardada sin errores de sintaxis.
+
+Paso 4 - Probar en Desarrollo
+  - Usuario CON el rol: los campos de datos del afiliado se pueden editar.
+  - Usuario SIN el rol (incluido un representante de ServiciosPQR): los campos aparecen en solo lectura.
+  - Caso creado por un usuario con el rol y trabajado por uno sin el rol: debe quedar en solo lectura.
+  CONFIRMACIÓN: los tres casos se comportan así.
 
 Paso 5 - Pruebas con el usuario y Producción
-  - Pruebas en ambiente de Pruebas: datos correctos en el documento, descarga e impresión.
-  - Despliegue a Producción.
-  CONFIRMACIÓN: aprobación del usuario y validación en Producción.
-
-============================================================
-BZ-03  RADICACIONES: CORRECCIÓN DE DATOS POR ROL
-============================================================
-Lo solicitado: que el Admin de oficina y/o Líder de atención presencial pueda corregir en Bizagi los datos registrados por error (pantallas de datos de beneficiarios, información personal e invalidez), sin caso a mesa de servicio. No requiere firma ni aprobación del afiliado. Confirmar el rol de Yenifer Banoy y qué usuarios lo tienen; si hay otros usuarios, crear un perfil para no ampliar permisos.
-
-Paso 1 - Confirmar el rol de Yenifer Banoy
-  - Portal de trabajo > Administración > Usuarios > buscar a Yenifer Banoy > anotar sus roles.
-  - Listar los usuarios que tienen ese rol.
-  CONFIRMACIÓN: nombre del rol y lista de usuarios.
-
-Paso 2 - Crear el perfil si hace falta
-  - Si el rol lo tienen usuarios distintos a Admin de oficina / Líder de atención presencial: Studio > Vista experta > Organización > Roles > crear "Corrección de radicaciones" y asignarlo a los usuarios autorizados.
-  CONFIRMACIÓN: rol asignado solo a los usuarios autorizados.
-
-Paso 3 - Agrupar los campos que se pueden corregir
-  - Asistente > 3. Definir formas > formas de radicación: pantallas de datos de beneficiarios, información personal e invalidez.
-  - Agrupar en un panel (o grupo) por pantalla los campos corregibles: fecha de siniestro, fecha de nacimiento, nombres, género, tipo y número de documento de beneficiarios, fecha de estructuración y origen de la invalidez.
-  CONFIRMACIÓN: campos agrupados en cada pantalla.
-
-Paso 4 - Condicionar la edición al rol (función de Bizagi)
-  - Bizagi tiene la función Me.Case.WorkingCredential.IsInRole("NombreRol"), que devuelve verdadero si el usuario que está trabajando el caso tiene ese rol y falso si no.
-  - Seleccionar cada panel del Paso 3 > propiedades básicas > Editable > "Expresión" y escribir:
-
-      Me.Case.WorkingCredential.IsInRole("NombreRolAdminOficina") || Me.Case.WorkingCredential.IsInRole("NombreRolLiderAtencion")
-
-    (Si se creó un rol único en el Paso 2, usar solo ese: Me.Case.WorkingCredential.IsInRole("CorreccionRadicaciones")).
-  - Usar el nombre interno del rol (Name), no el nombre visible. Si el nombre cambia, la condición deja de funcionar.
-  - Resultado: el usuario con el rol ve los campos editables; cualquier otro usuario los ve en solo lectura.
-  - No mezclar en esos mismos controles reglas de editabilidad de "Acciones y validaciones" con esta expresión (Bizagi advierte que la combinación falla en ejecución).
-  CONFIRMACIÓN: expresión aplicada en todos los paneles.
-
-Paso 5 - Control en el servidor y registro de cambios
-  - Asistente > 4. Reglas de negocio > Acciones de actividad > "Al salir" de las actividades de radicación: si el usuario NO tiene el rol y alguno de esos campos cambió, detener con CHelper.ThrowValidationError("Solo el Admin de oficina o el Líder de atención presencial puede corregir estos datos.").
-  - En la misma regla, cuando el usuario SÍ tiene el rol y hubo cambios, guardar un registro: fecha, usuario (Me.Case.WorkingCredential.FullName), campo, valor anterior y valor nuevo.
-  CONFIRMACIÓN: regla creada en Desarrollo.
-
-Paso 6 - Pruebas
-  - Con un usuario con el rol: puede modificar los campos y queda el registro.
-  - Con un usuario sin el rol: los campos aparecen en solo lectura.
-  CONFIRMACIÓN: ambos casos correctos.
-
-Paso 7 - Pruebas con el usuario y Producción
-  - Despliegue a Pruebas, aprobación del usuario, despliegue a Producción y comunicación a oficinas.
+  - Paquete de despliegue a Pruebas, aprobación del usuario funcional y despliegue a Producción.
   CONFIRMACIÓN: validación en Producción.
 
 ============================================================
-BZ-04  RADICACIONES: FORMATOS PRECARGADOS
+4. RELACIÓN CON BZ-01 (datos de contacto obligatorios)
 ============================================================
-Lo solicitado: imprimir los formatos de los trámites de pensión con datos precargados desde Bizagi. El negocio entregará la lista de documentos con los campos a prediligenciar.
-
-Paso 1 - Recibir la lista de documentos y campos.
-  CONFIRMACIÓN: lista entregada.
-Paso 2 - Por cada formato, crear la plantilla .docx con etiquetas de Bizagi.
-  CONFIRMACIÓN: plantillas revisadas.
-Paso 3 - En la forma de radicación, agregar el control de Plantilla de documento con una plantilla por trámite y su condición (solo genera los formatos del trámite radicado).
-  CONFIRMACIÓN: genera los formatos correctos en Desarrollo.
-Paso 4 - Pruebas con el usuario y despliegue a Producción.
-  CONFIRMACIÓN: aprobación y validación en Producción.
-
-============================================================
-SIGUIENTE ACCIÓN: BZ-01, Paso 5 (regla Al salir en la tarea Actualizar información afiliado).
+BZ-01 queda en pausa en el Paso 5 (regla "Al salir" en la tarea Actualizar información afiliado para bloquear Siguiente). El detalle completo de BZ-01 está en el historial de este archivo en git (commit d7697c2).
+Al retomarlo: si el usuario no tiene permiso de edición, no podrá completar los datos de contacto obligatorios; definir si la validación de obligatorios aplica solo cuando BErroresEditables = true.
