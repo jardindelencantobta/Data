@@ -20,7 +20,7 @@ Reemplazar el contenido de la expresión por:
 //Se evalúa el usuario que está trabajando la tarea (WorkingCredential), no el creador del caso.
 //CHelper.trace(sFileName, "MarcarInconsistencias1");
 
-if (Me.Case.WorkingCredential.IsInRole("<NombreInternoDelRol>"))
+if (Me.Case.WorkingCredential.IsInRole("R_CON_INC"))
 {
 	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = true;
 }
@@ -32,7 +32,7 @@ else
 
 Notas:
 - Me.Case.WorkingCredential.IsInRole(...) es una función de Bizagi que devuelve verdadero si el usuario actual tiene el rol y falso si no.
-- <NombreInternoDelRol> es el NOMBRE INTERNO del rol (el mismo tipo de valor que usa la expresión actual en roleName = 'Representante'), no el nombre visible "Administrador de consultas inconsistencias". Se consulta en Bizagi Studio > Vista experta > Organización > Roles > propiedad Nombre (Name).
+- R_CON_INC es el NOMBRE INTERNO del rol (el mismo tipo de valor que usa la expresión actual en roleName = 'Representante'), no el nombre visible "Administrador de consultas inconsistencias". Se consulta en Bizagi Studio > Vista experta > Organización > Roles > propiedad Nombre (Name).
 - Si más adelante se autorizan otros roles de la lista, se agregan con ||:
     if (Me.Case.WorkingCredential.IsInRole("Rol1") || Me.Case.WorkingCredential.IsInRole("Rol2"))
 - Se elimina la condición del área ServiciosPQR y del rol Representante: con la regla nueva, nadie distinto del rol autorizado puede editar, así que esa excepción ya queda cubierta.
@@ -44,10 +44,11 @@ Paso 1 - Nombre interno del rol
   - Studio > Vista experta > Organización > Roles > "Administrador de consultas inconsistencias" > copiar el Nombre (Name).
   - Portal de trabajo > Administración > Usuarios: verificar qué usuarios tienen ese rol.
   CONFIRMACIÓN: nombre interno del rol y lista de usuarios con el rol.
+  RESULTADO PASO 1 (01/12/2026): nombre interno del rol = R_CON_INC (nombre visual "Administrador de consultas inconsistencias"). Ya aplicado en la expresión. Pendiente: lista de usuarios con el rol.
 
 Paso 2 - Ubicar dónde se ejecuta la expresión
   - Anotar en qué tarea y en qué momento está (Al entrar, Al guardar o Al salir) y qué controles usan BErroresEditables en su propiedad Editable.
-  - Importante: si la regla está "Al entrar", Bizagi la ejecuta una sola vez cuando el caso llega a la tarea. Si la tarea puede quedar asignada o reasignada a otro usuario, el valor calculado para el primero se queda guardado. En ese caso, poner la condición directamente en la propiedad Editable de los controles (Editable > Expresión: Me.Case.WorkingCredential.IsInRole("<NombreInternoDelRol>")) o ejecutar también la regla "Al guardar".
+  - Importante: si la regla está "Al entrar", Bizagi la ejecuta una sola vez cuando el caso llega a la tarea. Si la tarea puede quedar asignada o reasignada a otro usuario, el valor calculado para el primero se queda guardado. En ese caso, poner la condición directamente en la propiedad Editable de los controles (Editable > Expresión: Me.Case.WorkingCredential.IsInRole("R_CON_INC")) o ejecutar también la regla "Al guardar".
   CONFIRMACIÓN: tarea, momento de ejecución y controles que dependen de BErroresEditables.
 
 Paso 3 - Aplicar la expresión ajustada
