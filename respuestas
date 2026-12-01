@@ -6,7 +6,7 @@ REGLA DE TRABAJO
 - Rutas: Bizagi Studio > Asistente de procesos (2 Modelo de datos, 3 Formas, 4 Reglas de negocio, 7 Portal de trabajo).
 
 TABLERO
-BZ-01 Incapacidades: datos de contacto obligatorios  EN CURSO - Paso 2 (Paso 1 confirmado: forma reutilizable)
+BZ-01 Incapacidades: datos de contacto obligatorios  EN CURSO - Paso 3 (Pasos 1 y 2 confirmados)
 BZ-02 Asesorías: documento de actualización ......... Pendiente
 BZ-03 Radicaciones: corrección de datos por rol ..... Pendiente
 BZ-04 Radicaciones: formatos precargados ............ Pendiente (espera lista de documentos)
@@ -35,6 +35,7 @@ Paso 2 - Deshabilitar las acciones que quitan la obligatoriedad
   - Revisar la pestaña Validaciones por si alguna regla afecta Teléfono, Celular o Dirección.
   - Como las acciones y validaciones aplican por forma, revisar también las formas de actividad que incluyen la forma reutilizable y deshabilitar allí las acciones sobre Teléfono, Celular o Dirección.
   CONFIRMACIÓN: ninguna acción modifica la obligatoriedad de Teléfono, Celular o Dirección (forma reutilizable y formas que la contienen).
+  RESULTADO PASO 2 (01/12/2026): acciones deshabilitadas y guardadas. CONFIRMADO.
 
 Paso 3 - Marcar los tres campos como obligatorios
   - En la forma reutilizable, seleccionar cada control (Teléfono fijo, Celular, Dirección de residencia) > propiedades básicas > Requerido = Sí. Guardar.
@@ -148,4 +149,4 @@ Paso 4 - Pruebas con el usuario y despliegue a Producción.
   CONFIRMACIÓN: aprobación y validación en Producción.
 
 ============================================================
-SIGUIENTE ACCIÓN: BZ-01, Paso 2 (deshabilitar las acciones que quitan la obligatoriedad).
+SIGUIENTE ACCIÓN: BZ-01, Paso 3 (marcar Teléfono, Celular y Dirección como obligatorios).
