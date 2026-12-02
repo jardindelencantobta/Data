@@ -1,30 +1,44 @@
 PRIORIDAD ACTUAL (01/12/2026): la validación por rol (R_CON_INC) queda para después.
 Primero: Teléfono fijo, Celular y Dirección de residencia obligatorios SOLO al radicar una incapacidad. En los demás procesos que usan la forma reutilizable no deben ser obligatorios.
 
-Solución: en la forma reutilizable IN_ActualizarDatosAfiliado, cambiar "Requerido" de cada campo de "Sí" a una EXPRESIÓN que solo sea verdadera en el proceso de Incapacidades.
+Solución (ajustada 02/12/2026): reglas en la tarea "Actualizar información afiliado" del proceso Atención incapacidades (Al salir y Al guardar). La forma reutilizable no se condiciona.
 
 Paso A - Nombre interno del proceso de Incapacidades
   - Bizagi Studio > proceso Incapacidades > propiedades del proceso > copiar el Nombre (Name), no el nombre visual.
   CONFIRMACIÓN: nombre interno del proceso.
   RESULTADO PASO A (01/12/2026): proceso "Atención incapacidades" v1.1, nombre interno = AtencionIncapacidades.
 
-Paso B - Requerido por expresión en la forma reutilizable
-  - Abrir IN_ActualizarDatosAfiliado > seleccionar Teléfono > Propiedades > Básicas > Requerido > Expresión:
+REVISIÓN DE LA CAPTURA (02/12/2026, "Captura de pantalla 2026-12-02 155144.png"):
+  - Forma IN_ActualizarDatosAfiliado, control Celular (fuente de datos IDInformaciondeContacto.SCelular), Requerido = Expresión, Administrador de expresiones > Nueva.
+  - Ese editor arma condiciones con los datos de la entidad Afiliado (contexto de la forma reutilizable). Desde ahí no se llega al proceso del caso, así que la condición "proceso = AtencionIncapacidades" no se puede armar con ese editor.
+  - DECISIÓN: no condicionar la forma reutilizable. Hacer la validación con reglas en la tarea de Incapacidades, que solo aplican en ese proceso.
 
-      Me.Case.ProcessDefinition.Name == "AtencionIncapacidades"
+Paso B - Dejar la forma reutilizable como estaba
+  - En IN_ActualizarDatosAfiliado: Cancelar el Administrador de expresiones y dejar Requerido = No en Teléfono, Celular y Dirección (así no se vuelven obligatorios en otros procesos).
+  - Las dos acciones siguen deshabilitadas.
+  CONFIRMACIÓN: los tres campos con Requerido = No.
 
-  - Repetir en Celular y Dirección de residencia. Correo electrónico sin cambios (no obligatorio).
-  - Las dos acciones de Acciones y validaciones siguen DESHABILITADAS (no mezclar acciones y expresiones sobre la obligatoriedad del mismo control).
-  - Guardar.
-  CONFIRMACIÓN: los tres campos con Requerido por expresión.
+Paso B2 - Regla que bloquea Siguiente (solo Incapacidades)
+  - Asistente > 4. Reglas de negocio > Acciones de actividad > proceso Atención incapacidades > tarea "Actualizar información afiliado" > Al salir > Agregar > Expresión:
 
-Paso C - Probar
-  - Radicación de incapacidad con alguno de los tres campos vacío: no deja continuar.
-  - Otro proceso que use la forma reutilizable con los tres campos vacíos: deja continuar.
-  CONFIRMACIÓN: ambos casos correctos.
+      var faltantes = "";
+      var tel = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.<atributo Teléfono>>;
+      var cel = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.SCelular>;
+      var dir = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.<atributo Dirección>>;
+      if (tel == null || tel == "") { faltantes = faltantes + "Teléfono fijo. "; }
+      if (cel == null || cel == "") { faltantes = faltantes + "Celular. "; }
+      if (dir == null || dir == "") { faltantes = faltantes + "Dirección de residencia. "; }
+      if (faltantes != "")
+      {
+          CHelper.ThrowValidationError("Debe diligenciar los datos de contacto obligatorios: " + faltantes);
+      }
 
-Paso D - Respaldo en el servidor (opcional, recomendado)
-  - Regla "Al salir" en la tarea de radicación de Incapacidades con CHelper.ThrowValidationError (ver BZ-01, Paso 5 en el historial, commit d7697c2). Al estar en una tarea del proceso de Incapacidades, solo aplica ahí.
+  - Los nombres de atributo de Teléfono y Dirección se toman de la "Fuente de datos" de cada control en la forma reutilizable (como SCelular para Celular).
+  CONFIRMACIÓN: al dar Siguiente con un campo vacío sale el mensaje y no avanza.
+
+Paso B3 - Mensaje al Guardar (solo Incapacidades)
+  - Misma tarea > Al guardar > Agregar > Expresión: misma lógica, con CHelper.ThrowValidationAlert(...) en lugar de ThrowValidationError.
+  CONFIRMACIÓN: al dar Guardar con un campo vacío sale el mensaje.
 
 Punto a confirmar: antes del cambio, en los otros procesos las dos acciones deshabilitadas exigían al menos un número (Teléfono o Celular). Con la solución, en esos procesos ninguno de los dos queda obligatorio. Confirmar si eso es lo esperado.
 
