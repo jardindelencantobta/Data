@@ -1,8 +1,14 @@
-RESPUESTA: Diagrama de arquitectura objetivo (reemplazo de Bizagi) - versión 1 para validar
+RESPUESTA: Diagrama de arquitectura objetivo - versión 2 para validar
 
 Archivos generados en la carpeta "Arquitectura desacoplada":
-- Arquitectura_objetivo_reemplazo_Bizagi.png  (para pegar en la presentación)
-- Arquitectura_objetivo_reemplazo_Bizagi.svg  (editable, se amplía sin perder calidad)
+- Arquitectura_objetivo.png  (para pegar en la presentación)
+- Arquitectura_objetivo.svg  (editable, se amplía sin perder calidad)
+
+AJUSTES VERSIÓN 2 (03/12/2026):
+- Se retiró el texto "reemplazo de Bizagi" del título y de los nombres de archivo.
+- AWS: solo Amazon S3 (respaldos). Se quitó el gestor documental.
+- PostgreSQL: solo parametrización de la herramienta y permisos adicionales. La información principal está en el AS400.
+- Front: el servidor del front publica lo que está en la rama main de GitHub (flecha "publica main"). Argo CD toma la rama main y la publica.
 
 ============================================================
 1. DECISIONES TOMADAS CON TUS RESPUESTAS
@@ -16,10 +22,10 @@ Archivos generados en la carpeta "Arquitectura desacoplada":
     en línea (consultas y transacciones) directo a DB2 for i / programas;
     transacciones pesadas en segundo plano con RabbitMQ y workers (avance al usuario por WebSocket);
     archivos por lotes a través de GoAnywhere (SFTP).
-- Base de datos: PostgreSQL en alta disponibilidad, solo para lo que necesite la nueva plataforma. Caché: Redis.
+- Base de datos: PostgreSQL en alta disponibilidad, solo para parametrización de la herramienta y permisos adicionales; la información principal está en el AS400. Caché: Redis.
 - Infraestructura: híbrida. On-premise Kubernetes con Rancher; nube AWS. Ambientes: Desarrollo, Pruebas y Producción.
 - Entrega: GitHub (GitHub Flow) -> GitHub Actions (build, pruebas, SAST, SCA, secretos, escaneo de imágenes) -> registro de contenedores Harbor -> Argo CD -> Kubernetes.
-- Observabilidad (sugerencia, software libre): OpenTelemetry para recolectar; Prometheus (métricas), Loki (logs), Tempo (trazas) y Grafana (tableros y alertas); envío al SIEM. La tabla en PostgreSQL queda solo para la auditoría de negocio.
+- Observabilidad (sugerencia, software libre): OpenTelemetry para recolectar; Prometheus (métricas), Loki (logs), Tempo (trazas) y Grafana (tableros y alertas); envío al SIEM.
 - Seguridad: nada expuesto a internet (Fortinet), TLS en todo y mTLS entre servicios, cifrado en reposo, MFA y auditoría de inicios de sesión, pentest y escaneo de vulnerabilidades en el pipeline.
 - Motor de procesos: queda como "por definir tras aprobar la propuesta" (Flowable / motor propio NestJS / Temporal).
 
@@ -41,7 +47,7 @@ Pregunta 8 - Tiempo máximo sin servicio
 1. Motor de procesos (tras aprobar la propuesta).
 2. Bóveda de secretos (con Ciberseguridad).
 3. Versión y despliegue de Keycloak (pregunta 17).
-4. Qué componentes van en AWS y cuáles on-premise (en el diagrama: on-premise la plataforma; AWS para respaldos y el gestor documental existente).
+4. Qué componentes van en AWS y cuáles on-premise (en el diagrama: on-premise la plataforma; AWS solo Amazon S3 para respaldos).
 5. Cuenta de servicio del AS400 y sus permisos (pregunta 30).
 6. Retención de datos (con Gestión Documental) y RPO.
 
