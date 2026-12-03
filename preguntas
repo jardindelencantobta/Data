@@ -1,16 +1,121 @@
-Hola, eres un experto en arquitectura desacoplada, siempre vas a preguntar lo que hace falta, teniendo en cuenta las buenas practicas, mejoras continuas y ultimos avances
-requiero hacer un diagra de arquitectura en donde debo de tener en cuenta lo mencionado a continuacio
+RESPUESTA: Arquitectura desacoplada - preguntas antes de diseñar el diagrama
+Presentación para Gerencia de TI (modernización)
 
-tener en cuenta git
-gateway
-Keycloak (KC)
-conexion a AS400
-backend en TS
-Front react o angular
-ya sea servidor o docker
-comunicacion entre el front y el back ya que van a estar en servidores a parte, lo mismo que el KC
-bases de datos
-roles, gurpos, permisos
+Antes de dibujar el diagrama hacen falta las respuestas de abajo. Las marcadas con (*) son las que más cambian el diagrama; con esas ya se puede hacer una primera versión. Donde aplica, va una recomendación para decidir rápido.
 
+============================================================
+A. CONTEXTO Y ALCANCE
+============================================================
+1. (*) ¿Qué aplicación o sistema se moderniza? Nombre, para qué sirve y qué parte vive hoy en el AS400 (pantallas verdes, programas RPG/COBOL, solo datos en DB2). RTA: se quiere retirar BIZAGI, el objetivo es no tocar el CORE de manera directa, sino desde una interface
+2. (*) ¿Quiénes la usan? Solo internos, también afiliados o terceros. Cantidad aproximada de usuarios y de transacciones por día. RTA: Solo internos
+3. ¿La presentación debe mostrar solo la arquitectura objetivo, o también la actual (as-is) y la transición por fases (roadmap)?
+   Recomendación: as-is -> to-be -> fases. A la gerencia le ayuda ver cómo se llega, no solo el destino. RTA: inicialmente como seria la nueva arquitectura
+4. ¿Hay fecha de presentación, presupuesto o restricciones de licenciamiento (preferencia por software libre o con soporte empresarial)? RTA: inicialmente software libre ya que no se conoce el presupuesto
 
-antes de geerar un posible diagrama debes de preguntar lo que no esta es una presentacion para modernizar la presentacion es a la gerencia de TI, por eso no dudes en preguntar y tambien si es necesario agragar mas
+============================================================
+B. INFRAESTRUCTURA Y DESPLIEGUE
+============================================================
+5. (*) ¿Dónde se despliega: centro de datos propio, nube (AWS, Azure, GCP) o híbrido? RTA: Hibrido
+   Nota: Colfondos ya usa AWS (buckets) y Entra ID; si va a nube, validar requisitos de la Superfinanciera para servicios en la nube.
+6. (*) ¿Servidores tradicionales o contenedores? Si es Docker, ¿con qué orquestador (Kubernetes, OpenShift, EKS/AKS, ECS, docker-compose)?
+   Recomendación: contenedores Docker con orquestador (Kubernetes/OpenShift o el administrado de la nube). docker-compose solo para desarrollo. Docker con orquestador Kubernetes
+7. ¿Qué ambientes habrá (Desarrollo, Pruebas/QA, Preproducción, Producción)?  RTA: Desarrollo, pruebas y produccion
+8. ¿Requisitos de alta disponibilidad y recuperación ante desastres (RTO/RPO)? RTA: siempre disponible, base de datos HA, recuperacion de desastres en caso de recuperacion backend y fornt desde git
+
+============================================================
+C. GIT Y CI/CD
+============================================================
+9. (*) ¿Qué plataforma de Git: GitHub, GitLab, Azure DevOps o Bitbucket? RTA: github
+10. ¿Estrategia de ramas? Recomendación: trunk-based o GitHub Flow con ramas cortas y pull requests con revisión obligatoria. RTA: aplicar la recomendacion
+11. ¿Ya hay pipelines CI/CD? Proponer: build, pruebas, análisis de código (SAST), dependencias vulnerables (SCA), escaneo de secretos, escaneo de imágenes, publicación en registro de contenedores y despliegue por ambiente con aprobación. RTA: aplicar propuestas
+12. ¿Se usará infraestructura como código (Terraform u otro) y GitOps (Argo CD / Flux)? RTA: aclarar un poco mas, no entiendo
+
+============================================================
+D. API GATEWAY
+============================================================
+13. (*) ¿Hay un gateway definido o se elige uno? Opciones: Kong, Apigee, AWS API Gateway, Azure API Management, NGINX/Traefik. RTA: crear un apigateway propio
+14. ¿Qué debe hacer el gateway? Recomendado: validar el token de Keycloak (JWT), enrutar, limitar peticiones (rate limiting), versionar APIs, registrar accesos. Delante de él, un WAF. RTA: aplicar recomendacion
+15. ¿Las APIs se expondrán solo internamente o también a terceros / internet? RTA: solo internos no se publica nada
+
+============================================================
+E. KEYCLOAK (KC), ROLES, GRUPOS Y PERMISOS
+============================================================
+16. (*) ¿Keycloak será el proveedor de identidad principal o un intermediario federado con Entra ID de Colfondos (inicio de sesión con la cuenta corporativa)? RTA: ya esta implementado
+    Recomendación: KC federado con Entra ID para usuarios internos (SSO y MFA corporativo) y usuarios propios de KC solo para externos, si los hay.
+17. ¿Versión y forma de despliegue de KC (contenedor, clúster en alta disponibilidad, base de datos propia)? RTA: por validar
+18. (*) ¿Dónde viven los permisos? RTA: viven en el entry ID
+    Recomendación: roles y grupos en KC (realm roles, client roles, grupos sincronizados desde Entra ID); permisos finos por recurso o acción en el backend. El token lleva roles, el backend decide.
+19. ¿Ya existe el listado de roles, grupos y permisos por módulo? Si no, se arma una matriz (rol x permiso) como parte de la entrega. RTA: estan en el entry ID
+20. ¿Se requiere MFA, tiempo de sesión definido y auditoría de inicios de sesión? RTA: si
+
+============================================================
+F. FRONTEND
+============================================================
+21. (*) ¿React o Angular? Criterios: experiencia del equipo, aplicaciones existentes, sistema de diseño corporativo. RTA: experiencia de usuario final
+22. ¿El front se sirve como sitio estático (NGINX en contenedor o CDN)? RTA: interface de usuario
+23. ¿Patrón BFF (Backend for Frontend)? Recomendación actual para apps web con OAuth: el BFF maneja los tokens y el navegador solo usa cookie segura; si no, flujo Authorization Code + PKCE desde el front. RTA: Aplcar recomendacion
+
+============================================================
+G. BACKEND EN TYPESCRIPT
+============================================================
+24. (*) ¿Framework: NestJS, Express o Fastify? Recomendación: NestJS (estructura modular, inyección de dependencias, soporte OpenAPI). RTA: nestJS
+25. ¿Monolito modular o microservicios? Recomendación: empezar con monolito modular bien separado por dominios y extraer servicios cuando haya razón (escala o equipos). RTA: tiene que ser por modulos, desacoplado, que permita crecimiento hotrizaontal y vertical
+26. ¿APIs REST con contrato OpenAPI, GraphQL o ambas? RTA: cual seria mejor y en que usar cada una?
+27. ¿Se necesita comunicación asíncrona (eventos, colas) entre servicios o con el AS400? Si sí: Kafka o RabbitMQ. RTA: en algunos casos asincrona y en otros sincrona
+
+============================================================
+H. CONEXIÓN AL AS400 (IBM i)
+============================================================
+28. (*) ¿Cómo se integra hoy y cómo se quiere integrar?
+    Opciones: consulta directa a DB2 for i (ODBC/JDBC), llamada a programas RPG o procedimientos almacenados, servicios web del IBM i (IWS), colas de datos o MQ, archivos por SFTP / GoAnywhere.
+29. ¿Lectura, escritura o ambas? ¿En línea o por lotes? ¿Se necesitan transacciones?
+30. ¿Qué usuario técnico se usa y con qué permisos?
+    Recomendación: un servicio de integración (capa anticorrupción) que sea el único que habla con el AS400. El resto del backend no conoce el AS400 y se puede reemplazar sin afectar el front.
+
+============================================================
+I. BASES DE DATOS
+============================================================
+31. (*) ¿Qué motor: PostgreSQL, SQL Server, Oracle u otro? ¿Uno por servicio o compartido?
+32. ¿Los datos del AS400 se replican a la nueva base (CDC) o se consultan en línea?
+33. ¿Se necesita caché (Redis) para consultas frecuentes o sesiones?
+34. Respaldo, cifrado en reposo y retención de datos.
+
+============================================================
+J. COMUNICACIÓN ENTRE COMPONENTES (servidores separados)
+============================================================
+35. (*) ¿Front, back y KC quedan en redes distintas (DMZ / red interna)? ¿Qué está expuesto a internet? RTA: no hay nada expuesto todo es red interna permisos reglas por firewall forti
+36. Dominios y certificados TLS de cada componente, CORS entre front y gateway, reglas de firewall. RTA: si
+37. ¿Cifrado entre servicios internos (TLS o mTLS / service mesh)? RTA: informacion debe ser cifrada
+    Flujo propuesto: Navegador -> WAF/CDN -> Front; Front -> Keycloak (login OIDC); Front -> Gateway -> Backend -> servicio de integración -> AS400 / bases de datos. RTA si
+
+============================================================
+K. OBSERVABILIDAD Y SEGURIDAD
+============================================================
+38. ¿Herramientas actuales de logs, métricas y alertas? Recomendación: OpenTelemetry + logs centralizados + métricas y tableros (ej. Prometheus/Grafana) + integración con el SIEM. RTA: si son de licenciamiento libre si en caso de no, el log seria una tabla en base de datos
+39. ¿Dónde se guardan los secretos? Recomendación: bóveda (HashiCorp Vault, AWS Secrets Manager o Azure Key Vault), nunca en Git. RTA: aun no se puede indicar ya que eso sera a validar con ciberseguridad
+40. ¿Pruebas de seguridad (pentest) y gestión de vulnerabilidades en el ciclo? RTA: si se deben tener las pruebas
+
+============================================================
+L. COMPONENTES QUE SUGIERO AGREGAR AL DIAGRAMA
+============================================================
+- WAF / CDN delante del front y del gateway.
+- BFF (si se elige ese patrón).
+- Servicio de integración con AS400 (capa anticorrupción).
+- Broker de mensajería (Kafka/RabbitMQ) si hay procesos asíncronos.
+- Caché (Redis).
+- Bóveda de secretos.
+- Registro de contenedores e IaC.
+- Observabilidad (OpenTelemetry, logs, métricas, alertas, SIEM).
+- Federación Keycloak <-> Entra ID.
+- Ambientes (Dev, QA, Prod) y pipeline CI/CD desde Git.
+
+============================================================
+M. ENTREGABLE PROPUESTO (una vez respondido)
+============================================================
+1. Diagrama de contexto (quién usa el sistema y con qué se integra).
+2. Diagrama de contenedores (front, gateway, KC, back, integración AS400, bases de datos, mensajería, observabilidad).
+3. Flujo de autenticación y autorización (login, token, roles, permisos).
+4. Flujo de despliegue (Git -> CI/CD -> ambientes).
+5. Hoja de ruta por fases y riesgos.
+
+Nota: el plan de Bizagi (BZ-01, reglas Al salir / Al guardar en Atención incapacidades) quedó en el historial de este archivo en git (commit e019c22).
