@@ -1,117 +1,121 @@
-PRIORIDAD ACTUAL (01/12/2026): la validación por rol (R_CON_INC) queda para después.
-Primero: Teléfono fijo, Celular y Dirección de residencia obligatorios SOLO al radicar una incapacidad. En los demás procesos que usan la forma reutilizable no deben ser obligatorios.
+RESPUESTA: Arquitectura desacoplada - preguntas antes de diseñar el diagrama
+Presentación para Gerencia de TI (modernización)
 
-Solución (ajustada 02/12/2026): reglas en la tarea "Actualizar información afiliado" del proceso Atención incapacidades (Al salir y Al guardar). La forma reutilizable no se condiciona.
-
-Paso A - Nombre interno del proceso de Incapacidades
-  - Bizagi Studio > proceso Incapacidades > propiedades del proceso > copiar el Nombre (Name), no el nombre visual.
-  CONFIRMACIÓN: nombre interno del proceso.
-  RESULTADO PASO A (01/12/2026): proceso "Atención incapacidades" v1.1, nombre interno = AtencionIncapacidades.
-
-REVISIÓN DE LA CAPTURA (02/12/2026, "Captura de pantalla 2026-12-02 155144.png"):
-  - Forma IN_ActualizarDatosAfiliado, control Celular (fuente de datos IDInformaciondeContacto.SCelular), Requerido = Expresión, Administrador de expresiones > Nueva.
-  - Ese editor arma condiciones con los datos de la entidad Afiliado (contexto de la forma reutilizable). Desde ahí no se llega al proceso del caso, así que la condición "proceso = AtencionIncapacidades" no se puede armar con ese editor.
-  - DECISIÓN: no condicionar la forma reutilizable. Hacer la validación con reglas en la tarea de Incapacidades, que solo aplican en ese proceso.
-
-Paso B - Dejar la forma reutilizable como estaba
-  - En IN_ActualizarDatosAfiliado: Cancelar el Administrador de expresiones y dejar Requerido = No en Teléfono, Celular y Dirección (así no se vuelven obligatorios en otros procesos).
-  - Las dos acciones siguen deshabilitadas.
-  CONFIRMACIÓN: los tres campos con Requerido = No.
-
-Paso B2 - Regla que bloquea Siguiente (solo Incapacidades)
-  - Asistente > 4. Reglas de negocio > Acciones de actividad > proceso Atención incapacidades > tarea "Actualizar información afiliado" > Al salir > Agregar > Expresión:
-
-      var faltantes = "";
-      var tel = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.<atributo Teléfono>>;
-      var cel = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.SCelular>;
-      var dir = <CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDInformaciondeContacto.<atributo Dirección>>;
-      if (tel == null || tel == "") { faltantes = faltantes + "Teléfono fijo. "; }
-      if (cel == null || cel == "") { faltantes = faltantes + "Celular. "; }
-      if (dir == null || dir == "") { faltantes = faltantes + "Dirección de residencia. "; }
-      if (faltantes != "")
-      {
-          CHelper.ThrowValidationError("Debe diligenciar los datos de contacto obligatorios: " + faltantes);
-      }
-
-  - Los nombres de atributo de Teléfono y Dirección se toman de la "Fuente de datos" de cada control en la forma reutilizable (como SCelular para Celular).
-  CONFIRMACIÓN: al dar Siguiente con un campo vacío sale el mensaje y no avanza.
-
-Paso B3 - Mensaje al Guardar (solo Incapacidades)
-  - Misma tarea > Al guardar > Agregar > Expresión: misma lógica, con CHelper.ThrowValidationAlert(...) en lugar de ThrowValidationError.
-  CONFIRMACIÓN: al dar Guardar con un campo vacío sale el mensaje.
-
-Punto a confirmar: antes del cambio, en los otros procesos las dos acciones deshabilitadas exigían al menos un número (Teléfono o Celular). Con la solución, en esos procesos ninguno de los dos queda obligatorio. Confirmar si eso es lo esperado.
-
-RESPUESTA: Edición de datos del afiliado en Incapacidades solo por rol
-Rol autorizado: "Administrador de consultas inconsistencias"
+Antes de dibujar el diagrama hacen falta las respuestas de abajo. Las marcadas con (*) son las que más cambian el diagrama; con esas ya se puede hacer una primera versión. Donde aplica, va una recomendación para decidir rápido.
 
 ============================================================
-1. QUÉ HACE HOY LA EXPRESIÓN
+A. CONTEXTO Y ALCANCE
 ============================================================
-- Revisa al USUARIO CREADOR del caso (Usuariocreador), no al usuario que está trabajando la tarea.
-- Si el creador es del área "ServiciosPQR" Y tiene el rol "Representante", deja BErroresEditables = false (no puede editar).
-- En cualquier otro caso deja BErroresEditables = true: TODOS los demás usuarios pueden editar.
-Problemas:
-  a. La edición queda abierta para todo el mundo, salvo un caso puntual.
-  b. Se evalúa al creador del caso. Si el caso lo crea alguien autorizado y lo trabaja otra persona, esa otra persona hereda el permiso (y al revés).
-
-============================================================
-2. EXPRESIÓN AJUSTADA (por rol del usuario que trabaja la tarea)
-============================================================
-Reemplazar el contenido de la expresión por:
-
-//Solo el rol "Administrador de consultas inconsistencias" puede editar los datos del afiliado.
-//Se evalúa el usuario que está trabajando la tarea (WorkingCredential), no el creador del caso.
-//CHelper.trace(sFileName, "MarcarInconsistencias1");
-
-if (Me.Case.WorkingCredential.IsInRole("R_CON_INC"))
-{
-	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = true;
-}
-else
-{
-	//Cualquier otro usuario: solo lectura
-	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = false;
-}
-
-Notas:
-- Me.Case.WorkingCredential.IsInRole(...) es una función de Bizagi que devuelve verdadero si el usuario actual tiene el rol y falso si no.
-- R_CON_INC es el NOMBRE INTERNO del rol (el mismo tipo de valor que usa la expresión actual en roleName = 'Representante'), no el nombre visible "Administrador de consultas inconsistencias". Se consulta en Bizagi Studio > Vista experta > Organización > Roles > propiedad Nombre (Name).
-- Si más adelante se autorizan otros roles de la lista, se agregan con ||:
-    if (Me.Case.WorkingCredential.IsInRole("Rol1") || Me.Case.WorkingCredential.IsInRole("Rol2"))
-- Se elimina la condición del área ServiciosPQR y del rol Representante: con la regla nueva, nadie distinto del rol autorizado puede editar, así que esa excepción ya queda cubierta.
+1. (*) ¿Qué aplicación o sistema se moderniza? Nombre, para qué sirve y qué parte vive hoy en el AS400 (pantallas verdes, programas RPG/COBOL, solo datos en DB2).
+2. (*) ¿Quiénes la usan? Solo internos, también afiliados o terceros. Cantidad aproximada de usuarios y de transacciones por día.
+3. ¿La presentación debe mostrar solo la arquitectura objetivo, o también la actual (as-is) y la transición por fases (roadmap)?
+   Recomendación: as-is -> to-be -> fases. A la gerencia le ayuda ver cómo se llega, no solo el destino.
+4. ¿Hay fecha de presentación, presupuesto o restricciones de licenciamiento (preferencia por software libre o con soporte empresarial)?
 
 ============================================================
-3. PASO A PASO (confirmar cada paso antes de seguir)
+B. INFRAESTRUCTURA Y DESPLIEGUE
 ============================================================
-Paso 1 - Nombre interno del rol
-  - Studio > Vista experta > Organización > Roles > "Administrador de consultas inconsistencias" > copiar el Nombre (Name).
-  - Portal de trabajo > Administración > Usuarios: verificar qué usuarios tienen ese rol.
-  CONFIRMACIÓN: nombre interno del rol y lista de usuarios con el rol.
-  RESULTADO PASO 1 (01/12/2026): nombre interno del rol = R_CON_INC (nombre visual "Administrador de consultas inconsistencias"). Ya aplicado en la expresión. Pendiente: lista de usuarios con el rol.
-
-Paso 2 - Ubicar dónde se ejecuta la expresión
-  - Anotar en qué tarea y en qué momento está (Al entrar, Al guardar o Al salir) y qué controles usan BErroresEditables en su propiedad Editable.
-  - Importante: si la regla está "Al entrar", Bizagi la ejecuta una sola vez cuando el caso llega a la tarea. Si la tarea puede quedar asignada o reasignada a otro usuario, el valor calculado para el primero se queda guardado. En ese caso, poner la condición directamente en la propiedad Editable de los controles (Editable > Expresión: Me.Case.WorkingCredential.IsInRole("R_CON_INC")) o ejecutar también la regla "Al guardar".
-  CONFIRMACIÓN: tarea, momento de ejecución y controles que dependen de BErroresEditables.
-
-Paso 3 - Aplicar la expresión ajustada
-  - Respaldar el texto actual (copiarlo en un archivo) y reemplazarlo por la expresión del punto 2 con el nombre interno del rol.
-  - Guardar.
-  CONFIRMACIÓN: expresión guardada sin errores de sintaxis.
-
-Paso 4 - Probar en Desarrollo
-  - Usuario CON el rol: los campos de datos del afiliado se pueden editar.
-  - Usuario SIN el rol (incluido un representante de ServiciosPQR): los campos aparecen en solo lectura.
-  - Caso creado por un usuario con el rol y trabajado por uno sin el rol: debe quedar en solo lectura.
-  CONFIRMACIÓN: los tres casos se comportan así.
-
-Paso 5 - Pruebas con el usuario y Producción
-  - Paquete de despliegue a Pruebas, aprobación del usuario funcional y despliegue a Producción.
-  CONFIRMACIÓN: validación en Producción.
+5. (*) ¿Dónde se despliega: centro de datos propio, nube (AWS, Azure, GCP) o híbrido?
+   Nota: Colfondos ya usa AWS (buckets) y Entra ID; si va a nube, validar requisitos de la Superfinanciera para servicios en la nube.
+6. (*) ¿Servidores tradicionales o contenedores? Si es Docker, ¿con qué orquestador (Kubernetes, OpenShift, EKS/AKS, ECS, docker-compose)?
+   Recomendación: contenedores Docker con orquestador (Kubernetes/OpenShift o el administrado de la nube). docker-compose solo para desarrollo.
+7. ¿Qué ambientes habrá (Desarrollo, Pruebas/QA, Preproducción, Producción)?
+8. ¿Requisitos de alta disponibilidad y recuperación ante desastres (RTO/RPO)?
 
 ============================================================
-4. RELACIÓN CON BZ-01 (datos de contacto obligatorios)
+C. GIT Y CI/CD
 ============================================================
-BZ-01 queda en pausa en el Paso 5 (regla "Al salir" en la tarea Actualizar información afiliado para bloquear Siguiente). El detalle completo de BZ-01 está en el historial de este archivo en git (commit d7697c2).
-Al retomarlo: si el usuario no tiene permiso de edición, no podrá completar los datos de contacto obligatorios; definir si la validación de obligatorios aplica solo cuando BErroresEditables = true.
+9. (*) ¿Qué plataforma de Git: GitHub, GitLab, Azure DevOps o Bitbucket?
+10. ¿Estrategia de ramas? Recomendación: trunk-based o GitHub Flow con ramas cortas y pull requests con revisión obligatoria.
+11. ¿Ya hay pipelines CI/CD? Proponer: build, pruebas, análisis de código (SAST), dependencias vulnerables (SCA), escaneo de secretos, escaneo de imágenes, publicación en registro de contenedores y despliegue por ambiente con aprobación.
+12. ¿Se usará infraestructura como código (Terraform u otro) y GitOps (Argo CD / Flux)?
+
+============================================================
+D. API GATEWAY
+============================================================
+13. (*) ¿Hay un gateway definido o se elige uno? Opciones: Kong, Apigee, AWS API Gateway, Azure API Management, NGINX/Traefik.
+14. ¿Qué debe hacer el gateway? Recomendado: validar el token de Keycloak (JWT), enrutar, limitar peticiones (rate limiting), versionar APIs, registrar accesos. Delante de él, un WAF.
+15. ¿Las APIs se expondrán solo internamente o también a terceros / internet?
+
+============================================================
+E. KEYCLOAK (KC), ROLES, GRUPOS Y PERMISOS
+============================================================
+16. (*) ¿Keycloak será el proveedor de identidad principal o un intermediario federado con Entra ID de Colfondos (inicio de sesión con la cuenta corporativa)?
+    Recomendación: KC federado con Entra ID para usuarios internos (SSO y MFA corporativo) y usuarios propios de KC solo para externos, si los hay.
+17. ¿Versión y forma de despliegue de KC (contenedor, clúster en alta disponibilidad, base de datos propia)?
+18. (*) ¿Dónde viven los permisos?
+    Recomendación: roles y grupos en KC (realm roles, client roles, grupos sincronizados desde Entra ID); permisos finos por recurso o acción en el backend. El token lleva roles, el backend decide.
+19. ¿Ya existe el listado de roles, grupos y permisos por módulo? Si no, se arma una matriz (rol x permiso) como parte de la entrega.
+20. ¿Se requiere MFA, tiempo de sesión definido y auditoría de inicios de sesión?
+
+============================================================
+F. FRONTEND
+============================================================
+21. (*) ¿React o Angular? Criterios: experiencia del equipo, aplicaciones existentes, sistema de diseño corporativo.
+22. ¿El front se sirve como sitio estático (NGINX en contenedor o CDN)?
+23. ¿Patrón BFF (Backend for Frontend)? Recomendación actual para apps web con OAuth: el BFF maneja los tokens y el navegador solo usa cookie segura; si no, flujo Authorization Code + PKCE desde el front.
+
+============================================================
+G. BACKEND EN TYPESCRIPT
+============================================================
+24. (*) ¿Framework: NestJS, Express o Fastify? Recomendación: NestJS (estructura modular, inyección de dependencias, soporte OpenAPI).
+25. ¿Monolito modular o microservicios? Recomendación: empezar con monolito modular bien separado por dominios y extraer servicios cuando haya razón (escala o equipos).
+26. ¿APIs REST con contrato OpenAPI, GraphQL o ambas?
+27. ¿Se necesita comunicación asíncrona (eventos, colas) entre servicios o con el AS400? Si sí: Kafka o RabbitMQ.
+
+============================================================
+H. CONEXIÓN AL AS400 (IBM i)
+============================================================
+28. (*) ¿Cómo se integra hoy y cómo se quiere integrar?
+    Opciones: consulta directa a DB2 for i (ODBC/JDBC), llamada a programas RPG o procedimientos almacenados, servicios web del IBM i (IWS), colas de datos o MQ, archivos por SFTP / GoAnywhere.
+29. ¿Lectura, escritura o ambas? ¿En línea o por lotes? ¿Se necesitan transacciones?
+30. ¿Qué usuario técnico se usa y con qué permisos?
+    Recomendación: un servicio de integración (capa anticorrupción) que sea el único que habla con el AS400. El resto del backend no conoce el AS400 y se puede reemplazar sin afectar el front.
+
+============================================================
+I. BASES DE DATOS
+============================================================
+31. (*) ¿Qué motor: PostgreSQL, SQL Server, Oracle u otro? ¿Uno por servicio o compartido?
+32. ¿Los datos del AS400 se replican a la nueva base (CDC) o se consultan en línea?
+33. ¿Se necesita caché (Redis) para consultas frecuentes o sesiones?
+34. Respaldo, cifrado en reposo y retención de datos.
+
+============================================================
+J. COMUNICACIÓN ENTRE COMPONENTES (servidores separados)
+============================================================
+35. (*) ¿Front, back y KC quedan en redes distintas (DMZ / red interna)? ¿Qué está expuesto a internet?
+36. Dominios y certificados TLS de cada componente, CORS entre front y gateway, reglas de firewall.
+37. ¿Cifrado entre servicios internos (TLS o mTLS / service mesh)?
+    Flujo propuesto: Navegador -> WAF/CDN -> Front; Front -> Keycloak (login OIDC); Front -> Gateway -> Backend -> servicio de integración -> AS400 / bases de datos.
+
+============================================================
+K. OBSERVABILIDAD Y SEGURIDAD
+============================================================
+38. ¿Herramientas actuales de logs, métricas y alertas? Recomendación: OpenTelemetry + logs centralizados + métricas y tableros (ej. Prometheus/Grafana) + integración con el SIEM.
+39. ¿Dónde se guardan los secretos? Recomendación: bóveda (HashiCorp Vault, AWS Secrets Manager o Azure Key Vault), nunca en Git.
+40. ¿Pruebas de seguridad (pentest) y gestión de vulnerabilidades en el ciclo?
+
+============================================================
+L. COMPONENTES QUE SUGIERO AGREGAR AL DIAGRAMA
+============================================================
+- WAF / CDN delante del front y del gateway.
+- BFF (si se elige ese patrón).
+- Servicio de integración con AS400 (capa anticorrupción).
+- Broker de mensajería (Kafka/RabbitMQ) si hay procesos asíncronos.
+- Caché (Redis).
+- Bóveda de secretos.
+- Registro de contenedores e IaC.
+- Observabilidad (OpenTelemetry, logs, métricas, alertas, SIEM).
+- Federación Keycloak <-> Entra ID.
+- Ambientes (Dev, QA, Prod) y pipeline CI/CD desde Git.
+
+============================================================
+M. ENTREGABLE PROPUESTO (una vez respondido)
+============================================================
+1. Diagrama de contexto (quién usa el sistema y con qué se integra).
+2. Diagrama de contenedores (front, gateway, KC, back, integración AS400, bases de datos, mensajería, observabilidad).
+3. Flujo de autenticación y autorización (login, token, roles, permisos).
+4. Flujo de despliegue (Git -> CI/CD -> ambientes).
+5. Hoja de ruta por fases y riesgos.
+
+Nota: el plan de Bizagi (BZ-01, reglas Al salir / Al guardar en Atención incapacidades) quedó en el historial de este archivo en git (commit e019c22).
