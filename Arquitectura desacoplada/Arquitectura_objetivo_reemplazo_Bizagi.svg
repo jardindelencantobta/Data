@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1100" viewBox="0 0 1920 1100" font-family="Arial, Liberation Sans, Helvetica, sans-serif">
+<defs>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1920" height="1100" fill="#F7F9FC"/>
+<text x="30" y="46" font-size="28" font-weight="bold" fill="#16324F" text-anchor="start">Arquitectura objetivo – Plataforma de procesos (reemplazo de Bizagi)</text>
+<text x="30" y="72" font-size="15" font-weight="normal" fill="#52606D" text-anchor="start">Arquitectura desacoplada · Software libre · Solo usuarios internos · Sin exposición a internet</text>
+<rect x="30" y="330" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#52606D" stroke-width="1.5"/>
+<circle cx="115" cy="362" r="16" fill="#52606D"/><path d="M 85 405 Q 115 370 145 405 Z" fill="#52606D"/>
+<text x="115" y="428" font-size="14" font-weight="bold" fill="#1F2933" text-anchor="middle">Usuario interno</text>
+<text x="115" y="444" font-size="12" font-weight="normal" fill="#52606D" text-anchor="middle">Navegador</text>
+<rect x="230" y="95" width="1280" height="705" rx="14" fill="#FDFDFE" stroke="#52606D" stroke-width="2"/>
+<text x="244" y="119" font-size="15" font-weight="bold" fill="#16324F" text-anchor="start">Red interna Colfondos · Firewall Fortinet · TLS en todas las conexiones</text>
+<rect x="255" y="135" width="935" height="650" rx="14" fill="#EEF4FA" stroke="#2F5D8A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="269" y="159" font-size="15" font-weight="bold" fill="#16324F" text-anchor="start">Clúster Kubernetes on-premise (Rancher) · Ambientes: Desarrollo · Pruebas · Producción</text>
+<rect x="275" y="190" width="150" height="95" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="350.0" y="214" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Ingress</text>
+<text x="350.0" y="234" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">NGINX Ingress</text>
+<text x="350.0" y="251" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">TLS · reglas de acceso</text>
+<rect x="450" y="190" width="175" height="95" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="537.5" y="214" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Front Angular</text>
+<text x="537.5" y="234" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Archivos estáticos</text>
+<text x="537.5" y="251" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">servidos con NGINX</text>
+<rect x="650" y="190" width="215" height="95" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="757.5" y="214" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">BFF (NestJS)</text>
+<text x="757.5" y="234" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Sesión con cookie segura</text>
+<text x="757.5" y="251" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">maneja tokens · WebSocket</text>
+<rect x="890" y="190" width="280" height="95" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1030.0" y="214" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">API Gateway (NestJS, propio)</text>
+<text x="1030.0" y="234" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Valida token (JWT) · enruta</text>
+<text x="1030.0" y="251" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">límites · versiones · registro de accesos</text>
+<rect x="1037.8" y="180" width="126.19999999999999" height="20" rx="10" fill="#FFF4CC" stroke="#C9A227" stroke-width="1.5"/>
+<text x="1100.9" y="194" font-size="11" font-weight="bold" fill="#7A5C00" text-anchor="middle">Desarrollo propio</text>
+<rect x="275" y="315" width="895" height="140" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="290" y="339" font-size="15" font-weight="bold" fill="#16324F" text-anchor="start">Servicios de dominio (NestJS por módulos · REST + OpenAPI · escalan horizontal y vertical)</text>
+<rect x="290" y="355" width="200" height="28" rx="14" fill="#EAF2FB" stroke="#7FA7D1" stroke-width="1.5"/>
+<text x="390.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Casos y procesos</text>
+<rect x="505" y="355" width="170" height="28" rx="14" fill="#EAF2FB" stroke="#7FA7D1" stroke-width="1.5"/>
+<text x="590.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Documentos</text>
+<rect x="690" y="355" width="180" height="28" rx="14" fill="#EAF2FB" stroke="#7FA7D1" stroke-width="1.5"/>
+<text x="780.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Notificaciones</text>
+<rect x="885" y="355" width="270" height="28" rx="14" fill="#EAF2FB" stroke="#7FA7D1" stroke-width="1.5"/>
+<text x="1020.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Identidad y permisos (Graph)</text>
+<rect x="290" y="398" width="865" height="46" rx="8" fill="#FFF9E6" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="722" y="419" font-size="13" font-weight="bold" fill="#7A5C00" text-anchor="middle">Motor de procesos – por definir tras aprobar la propuesta</text>
+<text x="722" y="436" font-size="12" font-weight="normal" fill="#7A5C00" text-anchor="middle">Opciones libres: Flowable (BPMN visual) · motor propio NestJS · Temporal</text>
+<rect x="275" y="490" width="260" height="100" rx="8" fill="#EAF7EE" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="405.0" y="514" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Servicio de integración CORE</text>
+<text x="405.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">NestJS · capa anticorrupción</text>
+<text x="405.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">única interfaz con el AS400</text>
+<rect x="560" y="490" width="200" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="660.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Workers asíncronos</text>
+<text x="660.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Transacciones pesadas</text>
+<text x="660.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">en segundo plano</text>
+<rect x="785" y="490" width="170" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="870.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">RabbitMQ</text>
+<text x="870.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Mensajería</text>
+<text x="870.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">asíncrona</text>
+<rect x="980" y="490" width="190" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1075.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Redis</text>
+<text x="1075.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Caché · sesiones BFF</text>
+<rect x="275" y="630" width="895" height="135" rx="8" fill="#FFFFFF" stroke="#6B4FA0" stroke-width="1.5"/>
+<text x="290" y="654" font-size="15" font-weight="bold" fill="#4A2F7A" text-anchor="start">Observabilidad (software libre)</text>
+<rect x="290" y="670" width="140" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
+<text x="360.0" y="688" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">OpenTelemetry</text>
+<rect x="442" y="670" width="180" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
+<text x="532.0" y="688" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Prometheus · métricas</text>
+<rect x="634" y="670" width="115" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
+<text x="691.5" y="688" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Loki · logs</text>
+<rect x="761" y="670" width="125" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
+<text x="823.5" y="688" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Tempo · trazas</text>
+<rect x="898" y="670" width="225" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
+<text x="1010.5" y="688" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Grafana · tableros y alertas</text>
+<text x="290" y="727" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="start">Auditoría de negocio (quién hizo qué en cada caso) en PostgreSQL.</text>
+<text x="290" y="745" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="start">Logs técnicos en Loki, no en tablas de base de datos.</text>
+<rect x="1215" y="190" width="275" height="100" rx="8" fill="#FFF3EC" stroke="#C2571A" stroke-width="1.5"/>
+<text x="1352.5" y="214" font-size="15" font-weight="bold" fill="#8A3A0E" text-anchor="middle">Keycloak (servidor aparte)</text>
+<text x="1352.5" y="234" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">SSO · OIDC · MFA · sesión</text>
+<text x="1352.5" y="251" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">roles en el token</text>
+<rect x="1371.0" y="180" width="113.0" height="20" rx="10" fill="#FFF4CC" stroke="#C9A227" stroke-width="1.5"/>
+<text x="1427.5" y="194" font-size="11" font-weight="bold" fill="#7A5C00" text-anchor="middle">Ya implementado</text>
+<rect x="1215" y="315" width="275" height="90" rx="8" fill="#EAF7EE" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="1352.5" y="339" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">PostgreSQL alta disponibilidad</text>
+<text x="1352.5" y="359" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Primario + réplica</text>
+<text x="1352.5" y="376" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">cifrado en reposo</text>
+<rect x="1215" y="590" width="275" height="70" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1352.5" y="614" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">GoAnywhere MFT</text>
+<text x="1352.5" y="634" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Archivos por lotes (SFTP)</text>
+<rect x="1215" y="430" width="275" height="125" rx="8" fill="#F2F2F2" stroke="#52606D" stroke-width="1.5"/>
+<text x="1352.5" y="454" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="middle">AS400 · IBM i (CORE)</text>
+<text x="1352.5" y="474" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">DB2 for i · programas</text>
+<text x="1352.5" y="491" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Se mantiene sin cambios</text>
+<text x="1352.5" y="508" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">No se accede directo desde la app</text>
+<rect x="1540" y="95" width="355" height="215" rx="14" fill="#F4F8FF" stroke="#0F6CBD" stroke-width="2"/>
+<text x="1554" y="119" font-size="15" font-weight="bold" fill="#0F4C8A" text-anchor="start">Microsoft (nube)</text>
+<rect x="1560" y="135" width="315" height="160" rx="8" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="1.5"/>
+<text x="1717.5" y="159" font-size="15" font-weight="bold" fill="#0F4C8A" text-anchor="middle">Microsoft Entra ID</text>
+<text x="1717.5" y="179" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Cuentas corporativas · MFA</text>
+<text x="1717.5" y="196" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Grupos, roles y permisos</text>
+<text x="1717.5" y="213" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">(fuente de los permisos)</text>
+<text x="1717.5" y="230" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Microsoft Graph API</text>
+<rect x="1540" y="330" width="355" height="250" rx="14" fill="#FFF8EE" stroke="#D98A00" stroke-width="2"/>
+<text x="1554" y="354" font-size="15" font-weight="bold" fill="#8A5600" text-anchor="start">AWS (nube)</text>
+<rect x="1560" y="370" width="315" height="90" rx="8" fill="#FFFFFF" stroke="#D98A00" stroke-width="1.5"/>
+<text x="1717.5" y="394" font-size="15" font-weight="bold" fill="#8A5600" text-anchor="middle">Amazon S3</text>
+<text x="1717.5" y="414" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Respaldos de base de datos</text>
+<text x="1717.5" y="431" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">recuperación ante desastres</text>
+<rect x="1560" y="475" width="315" height="90" rx="8" fill="#FFFFFF" stroke="#D98A00" stroke-width="1.5"/>
+<text x="1717.5" y="499" font-size="15" font-weight="bold" fill="#8A5600" text-anchor="middle">Gestor documental (existente)</text>
+<text x="1717.5" y="519" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Documentos de los casos</text>
+<rect x="1540" y="600" width="355" height="75" rx="8" fill="#FFFFFF" stroke="#52606D" stroke-width="1.5"/>
+<text x="1717.5" y="624" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="middle">SIEM / Ciberseguridad</text>
+<text x="1717.5" y="644" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Recibe logs y alertas</text>
+<rect x="1540" y="710" width="355" height="75" rx="8" fill="#FFFFFF" stroke="#52606D" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1717.5" y="734" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="middle">Bóveda de secretos</text>
+<text x="1717.5" y="754" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">OpenBao / Vault</text>
+<rect x="1677.0" y="700" width="212.0" height="20" rx="10" fill="#FFF4CC" stroke="#C9A227" stroke-width="1.5"/>
+<text x="1783.0" y="714" font-size="11" font-weight="bold" fill="#7A5C00" text-anchor="middle">Por definir con Ciberseguridad</text>
+<path d="M 200,390 L 272,237" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<circle cx="232" cy="300" r="11" fill="#C0392B"/>
+<text x="232" y="304.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="215.5" y="318" width="41.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="236.0" y="331" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">HTTPS</text>
+<path d="M 425,237 L 447,237" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<path d="M 625,237 L 647,237" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)" marker-start="url(#as)"/>
+<rect x="578.3" y="284" width="115.4" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="636.0" y="297" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">HTTPS + WebSocket</text>
+<path d="M 865,237 L 887,237" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<circle cx="876" cy="211" r="11" fill="#C0392B"/>
+<text x="876" y="215.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M 757,190 L 757,174 L 1352,174 L 1352,187" fill="none" stroke="#C2571A" stroke-width="2" marker-end="url(#ae)" marker-start="url(#as)"/>
+<rect x="930.3" y="163" width="239.4" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1050.0" y="176" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">Inicio de sesión OIDC (código + PKCE)</text>
+<circle cx="790" cy="174" r="11" fill="#C2571A"/>
+<text x="790" y="178.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<path d="M 1490,230 L 1557,230" fill="none" stroke="#0F6CBD" stroke-width="2" marker-end="url(#ae)" marker-start="url(#as)"/>
+<rect x="1487.0" y="238" width="72.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1523.0" y="251" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">Federación</text>
+<path d="M 960,280 L 960,312" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="856.6" y="286" width="96.8" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="905.0" y="299" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">REST / OpenAPI</text>
+<path d="M 1100,355 L 1100,300 L 1525,300 L 1525,270 L 1557,270" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ae)"/>
+<rect x="1119.0" y="289" width="382.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1310.0" y="302" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">Grupos y permisos si no vienen en el token (Microsoft Graph)</text>
+<path d="M 400,455 L 400,487" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<circle cx="420" cy="471" r="11" fill="#2E7D4F"/>
+<text x="420" y="475.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M 870,455 L 870,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="878.3" y="461" width="53.4" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="905.0" y="474" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">eventos</text>
+<path d="M 785,540 L 763,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<path d="M 560,540 L 538,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<circle cx="549" cy="500" r="11" fill="#C0392B"/>
+<text x="549" y="504.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<path d="M 1075,455 L 1075,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1089.5" y="461" width="41.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1110.0" y="474" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">caché</text>
+<path d="M 1170,385 L 1212,365" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1177.7" y="340" width="28.6" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1192.0" y="353" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">SQL</text>
+<path d="M 330,590 L 330,602 L 1185,602 L 1185,495 L 1212,495" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="512.1" y="591" width="375.8" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="700.0" y="604" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">En línea: consultas y transacciones (DB2 for i / programas)</text>
+<path d="M 480,590 L 480,616 L 1212,616" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ae)"/>
+<circle cx="1000" cy="616" r="11" fill="#2E7D4F"/>
+<text x="1000" y="620.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="1007.5" y="605" width="165.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1090.0" y="618" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">Archivos por lotes (SFTP)</text>
+<path d="M 1352,590 L 1352,558" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<path d="M 1490,360 L 1557,415" fill="none" stroke="#D98A00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ae)"/>
+<rect x="1489.1" y="365" width="65.80000000000001" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1522.0" y="378" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">respaldos</text>
+<path d="M 1170,705 L 1520,705 L 1520,637 L 1537,637" fill="none" stroke="#6B4FA0" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1301.6" y="694" width="96.8" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1350.0" y="707" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">logs y alertas</text>
+<rect x="30" y="815" width="1865" height="120" rx="14" fill="#F2F8F4" stroke="#2E7D4F" stroke-width="2"/>
+<text x="44" y="839" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="start">Entrega continua (GitOps) · la recuperación de front y backend se hace desde Git</text>
+<rect x="55" y="845" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="215.0" y="869" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">GitHub</text>
+<text x="215.0" y="889" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">GitHub Flow · pull request</text>
+<text x="215.0" y="906" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">con revisión obligatoria</text>
+<path d="M 375,885 L 418,885" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="420" y="845" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="580.0" y="869" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">GitHub Actions</text>
+<text x="580.0" y="889" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">build · pruebas · SAST · SCA</text>
+<text x="580.0" y="906" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">secretos · escaneo de imágenes</text>
+<path d="M 740,885 L 783,885" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="785" y="845" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="945.0" y="869" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Registro de contenedores</text>
+<text x="945.0" y="889" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Harbor (libre)</text>
+<text x="945.0" y="906" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">imágenes firmadas</text>
+<path d="M 1105,885 L 1148,885" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1150" y="845" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="1310.0" y="869" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Argo CD</text>
+<text x="1310.0" y="889" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">sincroniza Git con el clúster</text>
+<text x="1310.0" y="906" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">rollback revirtiendo en Git</text>
+<path d="M 1470,885 L 1513,885" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1515" y="845" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="1675.0" y="869" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Kubernetes</text>
+<text x="1675.0" y="889" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Desarrollo → Pruebas → Producción</text>
+<text x="1675.0" y="906" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">aprobación por ambiente</text>
+<text x="30" y="965" font-size="14" font-weight="bold" fill="#16324F" text-anchor="start">Flujos:</text>
+<circle cx="42" cy="985" r="11" fill="#C0392B"/>
+<text x="42" y="989.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="60" y="990" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Inicio de sesión: el BFF lleva al usuario a Keycloak, federado con Entra ID (SSO y MFA).</text>
+<circle cx="42" cy="1006" r="11" fill="#C0392B"/>
+<text x="42" y="1010.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="60" y="1011" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Peticiones: Front → BFF (cookie segura) → API Gateway (token) → servicios de dominio.</text>
+<circle cx="42" cy="1027" r="11" fill="#2E7D4F"/>
+<text x="42" y="1031.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="60" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Consultas y transacciones en línea al CORE solo a través del servicio de integración.</text>
+<circle cx="42" cy="1048" r="11" fill="#C0392B"/>
+<text x="42" y="1052.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="60" y="1053" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Transacciones pesadas: RabbitMQ → workers en segundo plano; el avance llega al usuario por WebSocket.</text>
+<circle cx="42" cy="1069" r="11" fill="#2E7D4F"/>
+<text x="42" y="1073.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="60" y="1074" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Archivos por lotes al AS400 a través de GoAnywhere (SFTP).</text>
+<text x="1000" y="965" font-size="14" font-weight="bold" fill="#16324F" text-anchor="start">Seguridad transversal:</text>
+<text x="1000" y="990" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• TLS en todas las conexiones y mTLS entre servicios · cifrado en reposo</text>
+<text x="1000" y="1011" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• MFA y tiempo de sesión desde Entra ID / Keycloak · auditoría de inicios de sesión</text>
+<text x="1000" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Pruebas de seguridad (pentest) y escaneo de vulnerabilidades en el pipeline</text>
+<text x="1000" y="1053" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Nada expuesto a internet: acceso solo por red interna con reglas Fortinet</text>
+<text x="1890" y="1090" font-size="11" font-weight="normal" fill="#7B8794" text-anchor="end" font-style="italic">Borrador para validación · 03/12/2026</text>
+</svg>

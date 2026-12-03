@@ -1,121 +1,53 @@
-RESPUESTA: Revisión de las respuestas - arquitectura desacoplada (reemplazo de Bizagi)
+RESPUESTA: Diagrama de arquitectura objetivo (reemplazo de Bizagi) - versión 1 para validar
 
-Resumen: hay respuestas para 31 de 40 preguntas. Faltan las secciones H (AS400) e I (bases de datos) completas y 4 respuestas que no definen la decisión. Además, al leer que el objetivo es RETIRAR BIZAGI aparece un tema que no estaba en el cuestionario y es el más importante: con qué se reemplaza el motor de procesos (sección 4).
-
-============================================================
-1. LO QUE YA QUEDA DEFINIDO
-============================================================
-- Objetivo: retirar Bizagi; no tocar el CORE (AS400) de forma directa, solo por una interfaz.
-- Usuarios: solo internos. Nada publicado a internet; todo en red interna con reglas de firewall Fortinet.
-- Presentación: inicialmente solo la arquitectura nueva (to-be).
-- Licenciamiento: software libre mientras no haya presupuesto.
-- Despliegue: híbrido, Docker con Kubernetes. Ambientes: Desarrollo, Pruebas y Producción.
-- Disponibilidad: siempre disponible, base de datos en alta disponibilidad, backend y front se recuperan desde Git.
-- Git: GitHub, GitHub Flow con pull requests y revisión obligatoria, pipeline CI/CD con SAST, SCA, secretos, imágenes y aprobación por ambiente.
-- Gateway: propio; valida token de Keycloak, enruta, limita peticiones, versiona y registra accesos.
-- Identidad: Keycloak ya implementado; roles, grupos y permisos viven en Entra ID; MFA, tiempo de sesión y auditoría de inicios de sesión: sí.
-- Front: con patrón BFF.
-- Backend: NestJS, por módulos, desacoplado, con crecimiento horizontal y vertical; comunicación síncrona y asíncrona según el caso.
-- Seguridad: TLS, CORS y firewall; información cifrada; pruebas de seguridad en el ciclo.
-- Observabilidad: herramientas de licencia libre.
+Archivos generados en la carpeta "Arquitectura desacoplada":
+- Arquitectura_objetivo_reemplazo_Bizagi.png  (para pegar en la presentación)
+- Arquitectura_objetivo_reemplazo_Bizagi.svg  (editable, se amplía sin perder calidad)
 
 ============================================================
-2. ACLARACIONES QUE PEDISTE
+1. DECISIONES TOMADAS CON TUS RESPUESTAS
 ============================================================
-Pregunta 12 - Infraestructura como código (IaC) y GitOps
-- IaC: en vez de crear servidores, redes y clústeres a mano, se describen en archivos de texto que se guardan en GitHub. Se pueden revisar, versionar y volver a crear igual en cualquier ambiente. Herramienta libre: OpenTofu (versión de código abierto de Terraform).
-- GitOps: lo que debe estar desplegado en Kubernetes (qué versión de cada servicio, cuántas réplicas, configuración) se guarda en GitHub. Una herramienta (Argo CD, libre) compara Git con el clúster y lo sincroniza solo. Para desplegar se hace un pull request; para devolverse, se revierte el cambio.
-- Por qué sirve aquí: cumple el requisito de recuperación desde Git (pregunta 8) no solo para el código, también para la infraestructura y la configuración.
-- Recomendación: usar Argo CD para los despliegues en Kubernetes. OpenTofu cuando se automatice la creación de infraestructura (puede ser una fase posterior).
-
-Pregunta 26 - REST o GraphQL, y cuándo usar cada uno
-- REST con contrato OpenAPI: para todas las APIs entre el front/BFF, el gateway y los servicios, y para el servicio de integración con el AS400. Es más simple, el gateway lo controla mejor (rutas, permisos y límites por endpoint) y NestJS genera el contrato solo.
-- GraphQL: solo si alguna pantalla necesita combinar muchos datos de varios servicios en una sola consulta. Puede vivir en el BFF más adelante.
-- Asíncrono (pregunta 27): para procesos que no necesitan respuesta inmediata (notificaciones, envíos al AS400 por lotes, generación de documentos), un broker de mensajería. Recomendación libre: RabbitMQ (más simple de operar); Kafka solo si hay alto volumen de eventos o se necesita reprocesar historia.
-- Recomendación: REST + OpenAPI como estándar; RabbitMQ para lo asíncrono; GraphQL no en la primera versión.
-
-============================================================
-3. RESPUESTAS QUE NO DEFINEN LA DECISIÓN (falta indicar)
-============================================================
-Pregunta 21 - React o Angular: la respuesta "experiencia de usuario final" es el objetivo, pero ambos la logran. Falta elegir.
-  Recomendación: Angular. Es TypeScript nativo, tiene estructura similar a NestJS (el equipo usa los mismos conceptos en front y back) y es fuerte en aplicaciones internas con muchos formularios, que es lo que reemplaza a Bizagi. React solo si el equipo ya tiene experiencia en él.
-  FALTA: ¿qué experiencia tiene el equipo? ¿Angular o React?
-
-Pregunta 22 - Cómo se sirve el front: la respuesta "interfaz de usuario" no define la forma.
-  Recomendación: el front se compila a archivos estáticos y se sirve con NGINX en un contenedor dentro de Kubernetes. No se necesita CDN porque no hay acceso desde internet.
-  FALTA: confirmar.
-
-Pregunta 13 - Gateway propio: se puede, pero construir uno desde cero implica mantener seguridad, validación de tokens, límites y alta disponibilidad por cuenta propia.
-  Recomendación: gateway "propio" desplegado y administrado por Colfondos, pero basado en un producto libre (Kong OSS, Apache APISIX o KrakenD). Alternativa: un gateway en NestJS solo si las reglas son muy simples.
-  FALTA: ¿"propio" significa desarrollado desde cero o administrado por Colfondos sobre un producto libre?
-
-Pregunta 16/18 - Keycloak "ya implementado" y permisos en Entra ID.
-  Para el diagrama: Keycloak federado con Entra ID; los grupos de Entra ID llegan a Keycloak, Keycloak los pasa como roles en el token y el backend decide los permisos finos.
-  FALTA: ¿Keycloak ya está federado con Entra ID? ¿Los grupos de Entra ID ya llegan a Keycloak?
-  Pregunta 17 (versión y despliegue de KC): queda por validar.
-
-Pregunta 8 - Recuperación: Git recupera código y configuración, pero no los datos.
-  FALTA: tiempo máximo aceptable sin servicio (RTO) y pérdida máxima de datos aceptable (RPO). Ej.: 4 horas y 15 minutos. Con eso se define réplica y frecuencia de respaldos.
-
-Pregunta 5 - Híbrido: FALTA indicar qué va en el centro de datos y qué en la nube, y qué nube (¿AWS, como el resto de Colfondos?). Y qué Kubernetes on-premise (opciones libres: Rancher RKE2, k3s, OKD).
-
-Pregunta 38 - Logs: con software libre se propone OpenTelemetry + Grafana, Loki (logs) y Prometheus (métricas). La tabla en base de datos se deja solo para la auditoría de negocio (quién hizo qué en cada caso), no para los logs técnicos.
-
-Pregunta 39 - Secretos: queda pendiente con Ciberseguridad. En el diagrama va como "Bóveda de secretos (por definir)". Opción libre: OpenBao o HashiCorp Vault.
+- Front: Angular, servido con NGINX en un contenedor dentro de Kubernetes (sin CDN, no hay acceso desde internet).
+- BFF en NestJS: maneja la sesión con cookie segura y los tokens; también el WebSocket para avisar el avance de procesos en segundo plano.
+- API Gateway: desarrollo propio en NestJS (marcado en el diagrama como "Desarrollo propio").
+- Backend: NestJS por módulos, REST + OpenAPI; RabbitMQ para lo asíncrono; Redis para caché y sesiones.
+- Identidad: Keycloak (ya implementado) federado con Entra ID; si los grupos o permisos no vienen en el token, el módulo de Identidad consulta Entra ID por Microsoft Graph.
+- AS400: se mantiene sin cambios. Un "Servicio de integración CORE" es la única interfaz:
+    en línea (consultas y transacciones) directo a DB2 for i / programas;
+    transacciones pesadas en segundo plano con RabbitMQ y workers (avance al usuario por WebSocket);
+    archivos por lotes a través de GoAnywhere (SFTP).
+- Base de datos: PostgreSQL en alta disponibilidad, solo para lo que necesite la nueva plataforma. Caché: Redis.
+- Infraestructura: híbrida. On-premise Kubernetes con Rancher; nube AWS. Ambientes: Desarrollo, Pruebas y Producción.
+- Entrega: GitHub (GitHub Flow) -> GitHub Actions (build, pruebas, SAST, SCA, secretos, escaneo de imágenes) -> registro de contenedores Harbor -> Argo CD -> Kubernetes.
+- Observabilidad (sugerencia, software libre): OpenTelemetry para recolectar; Prometheus (métricas), Loki (logs), Tempo (trazas) y Grafana (tableros y alertas); envío al SIEM. La tabla en PostgreSQL queda solo para la auditoría de negocio.
+- Seguridad: nada expuesto a internet (Fortinet), TLS en todo y mTLS entre servicios, cifrado en reposo, MFA y auditoría de inicios de sesión, pentest y escaneo de vulnerabilidades en el pipeline.
+- Motor de procesos: queda como "por definir tras aprobar la propuesta" (Flowable / motor propio NestJS / Temporal).
 
 ============================================================
-4. TEMA NUEVO E IMPORTANTE: QUÉ REEMPLAZA A BIZAGI
+2. ACLARACIONES
 ============================================================
-Bizagi no es solo pantallas: es un motor de procesos. Al retirarlo hay que cubrir lo que hoy hace por los procesos (incapacidades, asesorías, radicaciones, etc.):
-- Flujo del caso (actividades, compuertas, estados), asignación de tareas a usuarios o roles, bandejas de trabajo, tiempos y vencimientos (SLA).
-- Formularios con reglas (obligatorios, visibles, editables por rol).
-- Generación de documentos con datos precargados (formatos).
-- Gestión de documentos adjuntos (hoy SoftExpert / gestor documental en AWS).
-- Notificaciones (correo).
-- Integraciones existentes (AS400, GoAnywhere, otros).
-- Histórico de casos y auditoría.
+Pregunta 30 - "¿Con qué usuario técnico y permisos?"
+  Para que la nueva plataforma se conecte al AS400 necesita una cuenta propia del IBM i (no la de una persona). La pregunta es cuál será esa cuenta y qué puede hacer: ¿solo leer ciertas tablas?, ¿ejecutar ciertos programas?, ¿escribir? Recomendación: una cuenta de servicio exclusiva para el Servicio de integración CORE, con permiso solo sobre las tablas y programas necesarios, y su contraseña guardada en la bóveda de secretos.
 
-Opciones de motor de procesos (software libre):
-- Flowable (open source, BPMN): lo más parecido a Bizagi en modelado de procesos.
-- Motor propio en NestJS (máquina de estados por proceso): más control, más desarrollo.
-- Temporal (orquestación de flujos en código): fuerte para procesos largos e integraciones; no modela BPMN visual.
-- Camunda: revisar licenciamiento actual antes de considerarlo; las versiones recientes autogestionadas requieren licencia para producción.
+Pregunta 34 - Respaldos
+  Git respalda el código y la configuración, pero no los datos de PostgreSQL. En el diagrama se propone: réplica en alta disponibilidad + respaldos automáticos de la base de datos (ej. pgBackRest, libre) copiados a Amazon S3. El servidor de pruebas no sirve como respaldo de producción.
 
-PREGUNTAS NUEVAS:
-41. ¿Qué procesos de Bizagi se migran y en qué orden? ¿Cuántos casos por mes tiene cada uno?
-42. ¿Se requiere modelado visual de procesos (BPMN) para que el negocio vea y cambie el flujo, o el flujo puede quedar en código?
-43. ¿Qué pasa con los casos abiertos y el histórico de Bizagi: se migran, se terminan en Bizagi o se dejan solo para consulta?
-44. ¿La generación de documentos y la gestión documental siguen en SoftExpert / gestor documental de AWS?
-45. ¿Se requieren reportes o tableros de gestión (casos por estado, tiempos, cargas por usuario)?
+Pregunta 8 - Tiempo máximo sin servicio
+  10 minutos es alcanzable para front y backend (Kubernetes reinicia y Argo CD vuelve a desplegar desde Git). Para la base de datos depende de la réplica: con conmutación automática (ej. Patroni o CloudNativePG, libres) también se puede apuntar a pocos minutos. Falta definir la pérdida máxima de datos aceptable (RPO) cuando se analicen los casos.
 
 ============================================================
-5. SECCIONES SIN RESPONDER (falta indicar)
+3. LO QUE QUEDA POR DEFINIR (marcado en el diagrama)
 ============================================================
-H. AS400 - clave porque el objetivo es no tocar el CORE directo:
-28. ¿Cómo se integra hoy Bizagi con el AS400 (consultas a DB2, programas RPG, servicios web, archivos por GoAnywhere)? ¿Qué se quiere usar?
-29. ¿Lectura, escritura o ambas? ¿En línea o por lotes? ¿Se necesitan transacciones?
-30. ¿Con qué usuario técnico y permisos?
-    Propuesta para el diagrama: "Servicio de integración CORE" (NestJS) como única interfaz con el AS400; síncrono para consultas en línea y RabbitMQ para envíos por lotes.
-
-I. Bases de datos:
-31. ¿Qué motor? Propuesta libre: PostgreSQL en alta disponibilidad (réplica primaria/secundaria), una base o esquema por módulo.
-32. ¿Los datos del AS400 se copian a la nueva base o se consultan en línea?
-33. ¿Caché? Propuesta libre: Redis (o Valkey) para sesiones del BFF y consultas frecuentes.
-34. ¿Política de respaldo, cifrado en reposo y retención?
+1. Motor de procesos (tras aprobar la propuesta).
+2. Bóveda de secretos (con Ciberseguridad).
+3. Versión y despliegue de Keycloak (pregunta 17).
+4. Qué componentes van en AWS y cuáles on-premise (en el diagrama: on-premise la plataforma; AWS para respaldos y el gestor documental existente).
+5. Cuenta de servicio del AS400 y sus permisos (pregunta 30).
+6. Retención de datos (con Gestión Documental) y RPO.
 
 ============================================================
-6. CÓMO QUEDARÍA EL DIAGRAMA CON LO QUE HAY HOY (borrador para validar)
+4. SIGUIENTES DIAGRAMAS (opcionales para la presentación)
 ============================================================
-Red interna Colfondos (Fortinet) - sin exposición a internet
-  Usuario interno (navegador)
-    -> Front (Angular/React, NGINX en Kubernetes)
-    -> BFF (NestJS) <-> Keycloak (federado con Entra ID: SSO, MFA, grupos y roles)
-    -> API Gateway (propio, sobre producto libre): valida token, enruta, limita, registra
-    -> Servicios NestJS por módulo (procesos, documentos, notificaciones, ...) + motor de procesos
-    -> Servicio de integración CORE -> AS400 (IBM i)
-    -> RabbitMQ (asíncrono) | PostgreSQL HA | Redis
-  Transversal: GitHub + GitHub Actions (CI/CD con SAST/SCA/secretos/imágenes) -> registro de contenedores -> Argo CD -> Kubernetes (Dev, Pruebas, Prod)
-  Observabilidad: OpenTelemetry + Grafana/Loki/Prometheus -> SIEM
-  Seguridad: TLS en todo, mTLS entre servicios, cifrado en reposo, bóveda de secretos (por definir con Ciberseguridad), pentest
-
-SIGUIENTE PASO: con las respuestas de las secciones 3, 4 y 5 se genera el diagrama para la presentación.
+- Flujo de inicio de sesión y permisos (Entra ID -> Keycloak -> BFF -> Gateway -> servicios).
+- Flujo de despliegue (GitHub -> Argo CD -> ambientes).
+- Hoja de ruta por fases para retirar Bizagi.
