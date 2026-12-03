@@ -1,24 +1,16 @@
-Tiene la sigueite expresion
+Hola, eres un experto en arquitectura desacoplada, siempre vas a preguntar lo que hace falta, teniendo en cuenta las buenas practicas, mejoras continuas y ultimos avances
+requiero hacer un diagra de arquitectura en donde debo de tener en cuenta lo mencionado a continuacio
+
+tener en cuenta git
+gateway
+Keycloak (KC)
+conexion a AS400
+backend en TS
+Front react o angular
+ya sea servidor o docker
+comunicacion entre el front y el back ya que van a estar en servidores a parte, lo mismo que el KC
+bases de datos
+roles, gurpos, permisos
 
 
-//Si el creador es del area de servicios (PQR) y tiene rol representante no puede editar
-
-//CHelper.trace(sFileName, "MarcarInconsistencias1");
-
-if((<CAT_M_AI_Incapacidad.IDInformacionGeneral.Usuariocreador.idArea.areaName> == "ServiciosPQR") &&
-<exists(CAT_M_AI_Incapacidad.IDInformacionGeneral.Usuariocreador.Roles[roleName = 'Representante'])> )
-{
-
-	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = false;
-}
-else
-{
-	//de lo contrario si
-	<CAT_M_AI_Incapacidad.IDSolicitudAfiliado.IDAfiliado.IDErroresDatosAfiliado.BErroresEditables> = true;
-}
-
-y necesitamos es por roles incluso tengo el listado de los roles, no podemos dejar la edicion de los campos abiertos para todo el mundo
-
-
-este seria el rol que vamos a utilizar
-Administrador de consultas inconsistencias
+antes de geerar un posible diagrama debes de preguntar lo que no esta es una presentacion para modernizar la presentacion es a la gerencia de TI, por eso no dudes en preguntar y tambien si es necesario agragar mas
