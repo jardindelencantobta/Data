@@ -1,100 +1,41 @@
-RESPUESTA: Validación del "Informe de evidencias de controles - HandelBay para Colfondos - V1" (versión 1.1, 25/11/2026) frente a las 9 preguntas
+RESPUESTA: ¿El "Informe de evidencias de controles - HandelBay para Colfondos - V1" responde las preguntas?
 
-RESUMEN
-Pregunta                                         | ¿Lo resuelve el informe?
-1. Validación de archivos cargados               | NO
-2. Análisis de malware                           | NO
-3. WAF                                           | NO (indica que no hay)
-4. Tráfico por la VPN                            | PARCIAL (solo VIGIA)
-5. Sin acceso al IBM i-Core                      | NO
-6. Datos a VIGIA, auditoría y retención          | PARCIAL (la mayor parte)
-7. DigitalOcean / AWS, regiones, subprocesadores | PARCIAL
-8. Llaves AES-256                                | PARCIAL
-9. Retención y eliminación al terminar contrato  | PARCIAL (solo respaldos)
+1. Validación de archivos cargados por proveedores (componente, lista blanca, MIME/firma, servidor, tamaño, registro de rechazos)
+   NO.
 
-Conclusión: el informe NO cierra ninguna de las 9 preguntas por completo. Responde parcialmente 6, 7, 8 y 9, y deja sin respuesta 1, 2, 3, 4 (en lo de GoAnywhere) y 5. Se deben enviar de nuevo al proveedor (ver sección 3).
+2. Análisis de malware (servicio, punto del flujo, qué pasa si detecta un archivo infectado)
+   NO.
 
-============================================================
-1. DETALLE POR PREGUNTA
-============================================================
+3. WAF delante de la Web UI / Rails API
+   NO.
 
-1. ¿Qué componente valida los archivos cargados por proveedores? (lista blanca, MIME/firma, servidor, tamaño, registro de rechazos)
-   Resultado: NO RESUELTA.
-   Lo que dice el informe:
-   - Los archivos subidos por usuarios se guardan en el servidor de DigitalOcean (7.1) y los archivos privados de proveedores en Amazon S3 us-east-2 (7.1).
-   - El análisis Brakeman reporta 1 alerta ALTA de "Validación de formato" y 14 medias + 3 débiles de "Acceso a archivos" (4.3), sin indicar si se corrigieron.
-   Lo que falta: todo lo preguntado (componente, extensiones permitidas, validación del tipo real, tamaño máximo, registro de rechazos).
+4. Tráfico que pasa por la VPN
+   SÍ, parcialmente. Indica que por la VPN IPsec pasa la consulta a VIGIA por HTTPS a una IP privada, puerto 4443, con verificación de IP de origen y huella TLS fijada (secciones 8.2 y Anexo A.2). No menciona el SFTP a GoAnywhere ni confirma que no habrá otros destinos o puertos.
 
-2. ¿Qué servicio analiza malware, en qué punto del flujo y qué pasa si detecta un archivo infectado?
-   Resultado: NO RESUELTA. El informe no menciona antimalware en ninguna sección.
-   Dato nuevo importante: los documentos y facturas se envían a servicios de IA de terceros (Google Gemini, Document AI y OpenAI ChatGPT) para extraer datos (7.1). Esto no estaba en el diagrama y debe revisarse (ver pregunta 7).
+5. Confirmación de que HandelBay no tiene ruta ni credencial hacia el IBM i-Core
+   NO.
 
-3. ¿Existe un WAF delante de la Web UI / Rails API?
-   Resultado: NO RESUELTA. El informe indica en 7.2 que la entrada es "Internet → HTTPS (TLS) → servidor DigitalOcean" con Nginx, sin WAF.
-   El resumen menciona "Cloud Firewall" (firewall de red de DigitalOcean), que filtra puertos e IP pero no es un WAF.
-   Controles de aplicación que sí menciona: CSRF, CSP, HTTPS forzado con HSTS de 2 años, reCAPTCHA en el registro.
+6. Datos enviados a VIGIA, qué se guarda, retención y quién lo ve
+   SÍ, parcialmente.
+   - Datos enviados: token, origen, cadena de búsqueda (identificación o nombre del tercero), indicador y porcentaje de coincidencia (75–100); de 1 a 10 filas por consulta; solo lectura (8.2 y Anexo A.2).
+   - Qué se guarda: cabecera y coincidencias de la consulta, con historial y PDF; en los logs, token, NIT, usuario y datos del tercero quedan enmascarados (1.1 y 8.2).
+   - Quién lo ve: usuarios comprador o dual de empresas con el módulo VIGIA activo (8.2); el detalle y el PDF solo el Oficial de cumplimiento (5.3).
+   - Retención: no indica una específica para VIGIA; aplica la general de bitácoras: 12 meses en línea y luego archivo permanente (1.2).
 
-4. ¿Qué tráfico pasa por la VPN? Confirmar que no habrá otros destinos ni puertos.
-   Resultado: PARCIAL.
-   - Confirma: VIGIA por VPN IPsec + HTTPS a una IP privada, puerto 4443 (8.2 y Anexo A.2), con verificación de IP de origen y huella TLS fijada.
-   - No menciona: el SFTP hacia GoAnywhere (que sí está en el diagrama), ni confirma que no habrá otros destinos o puertos.
+7. Componentes en DigitalOcean y AWS, regiones y subprocesadores
+   SÍ, parcialmente (7.1 y 7.2).
+   - DigitalOcean: aplicación, PostgreSQL, Redis, Sidekiq, archivos subidos y copias automáticas del servidor. No indica la región.
+   - AWS S3: respaldos de la base en us-east-1 (N. Virginia) y archivos privados de proveedores en us-east-2 (Ohio).
+   - Otros proveedores: Microsoft Entra ID, Sentry (EE. UU.), Google y OpenAI (IA para extraer datos de documentos y facturas).
 
-5. Confirmar por escrito que HandelBay no tiene ruta ni credencial hacia el IBM i-Core.
-   Resultado: NO RESUELTA. El informe no lo menciona. El inventario de llaves (3.3) no incluye credenciales del Core, pero eso no reemplaza la confirmación escrita.
+8. AES-256: quién administra las llaves y si hay llaves por cliente
+   SÍ, parcialmente (3.2 y 3.3).
+   - S3 usa SSE-S3: las llaves las administra AWS.
+   - Secretos de la aplicación: archivo cifrado (AES-128-GCM) con llave maestra en un directorio del servidor.
+   - No indica llaves por cliente.
 
-6. ¿Qué datos se envían a VIGIA, qué se guarda en auditoría, cuánto se retiene y quién lo ve?
-   Resultado: PARCIAL (la mayor parte resuelta).
-   - Datos enviados (Anexo A.2): token, origen (source), cadena de búsqueda (NIT / identificación o nombre del tercero), indicador y porcentaje de coincidencia (75–100). De 1 a 10 filas por consulta. VIGIA es de solo lectura (8.2).
-   - Qué se guarda: cabecera de la consulta y coincidencias, con historial y PDF (8.2). En los logs, token, NIT, usuario y datos del tercero quedan enmascarados (1.1 y 8.2).
-   - Quién lo ve: solo usuarios comprador o dual de empresas con el módulo VIGIA activo (si no, error 403) (8.2); el detalle y el PDF de listas restrictivas son visibles solo para el Oficial de cumplimiento (5.3).
-   - Retención: no hay una retención específica para los resultados de VIGIA. Aplica la general de bitácoras en PostgreSQL: 12 meses en línea y luego archivo PERMANENTE (1.2).
-   Lo que falta: retención propia de los resultados de VIGIA, y cómo se eliminan (el "archivo permanente" choca con la eliminación al terminar el contrato, pregunta 9).
-
-7. ¿Qué componentes están en DigitalOcean y en AWS, en qué región, y qué subprocesadores acceden a los datos?
-   Resultado: PARCIAL.
-   - DigitalOcean: aplicación, PostgreSQL, Redis, Sidekiq y archivos subidos; copias automáticas del servidor. REGIÓN EN BLANCO en la tabla (7.1).
-   - AWS S3: respaldos diarios de la base en us-east-1 (N. Virginia) y archivos privados de proveedores en us-east-2 (Ohio).
-   - Otros proveedores en la tabla: Microsoft Entra ID (tenant del cliente), Sentry (ingestión en EE. UU.), Google y OpenAI (IA para extraer datos de documentos y facturas).
-   Lo que falta: región de DigitalOcean; lista formal de subprocesadores con acceso a datos de Colfondos; qué datos reciben Sentry y los servicios de IA; acuerdos de tratamiento de datos. Todos los datos quedan fuera de Colombia (transferencia internacional, Ley 1581).
-
-8. AES-256: ¿quién administra las llaves? ¿Hay llaves por cliente?
-   Resultado: PARCIAL.
-   - S3 (respaldos y archivos privados): cifrado SSE-S3, es decir, las llaves las administra AWS (3.2). No son llaves del cliente.
-   - Secretos de la aplicación: archivo cifrado con AES-128-GCM (no 256); la llave maestra está en un directorio compartido del servidor (3.3).
-   - Discos de los servidores (base de datos y archivos subidos): "Sin evidencia de cifrado" (3.2).
-   - No se mencionan llaves por cliente: la plataforma es multiempresa con las mismas llaves para todos.
-   - Los procedimientos de generación, rotación y revocación están marcados como "propuestos", aún no aprobados (3.3).
-
-9. ¿Cuánto se retienen documentos y respaldos de Colfondos y cómo se eliminan al terminar el contrato?
-   Resultado: PARCIAL.
-   - Respaldos de la base en S3: 7 días (diarios), 28 días (semanales), 180 días (mensuales) (1.2 y 7.1).
-   - Bitácoras: 12 meses en línea y luego archivo permanente (1.2).
-   - Copias automáticas de DigitalOcean: sin retención indicada.
-   Lo que falta: retención de los documentos (archivos de proveedores) y el procedimiento de eliminación y certificado de borrado al terminar el contrato.
-
-============================================================
-2. INCONSISTENCIAS DEL INFORME (para pedir aclaración)
-============================================================
-a. El resumen dice "cifrado AES-256 integral ... en discos de servidores", pero 3.2 dice "Sin evidencia de cifrado" en los discos.
-b. El resumen dice "código remediado y verificado al 100%, pruebas de penetración completadas", pero 4.3 muestra 98 alertas de Brakeman (26 altas, incluidas 10 de inyección SQL y 9 de XSS) sin evidencia de corrección, y no hay ningún resultado de pentest. Falta la sección 4.2.
-c. El resumen dice "infraestructura de alta disponibilidad ... recuperación ante desastres validado", pero 7.2 dice "sin balanceador de carga ni réplica de la base de datos: la aplicación y la base de datos conviven en el mismo servidor".
-d. El resumen dice "centralización de logs formalizada y operativa", pero no se indica cuál es el repositorio centralizado.
-e. "Cómo leer este informe" dice que las evidencias vienen de consolas de nube y servidores de producción; la nota final dice "No se accedió a servidores de producción ni a consolas de nube".
-f. El resumen dice que VIGIA está "plenamente probada en producción"; las pruebas de 8.3 son desde el servidor de pruebas y pruebas automatizadas sin red.
-g. Se citan secciones que no están en el documento: 2.5 (brecha 2.b) y 4.2.
-h. Sesión por inactividad de 5 horas (2.4): es alta para una plataforma con datos financieros; validar con la política de Colfondos.
-i. Hay un usuario Colfondos con rol Administrador y nivel más alto (Marcela Colorado). Validar contra el modelo de permisos acordado.
-
-============================================================
-3. PREGUNTAS PARA REENVIAR AL PROVEEDOR
-============================================================
-1. Validación de archivos: componente, extensiones permitidas, validación del tipo real, tamaño máximo y registro de rechazos. Estado de la alerta Brakeman de "Validación de formato" y de las de "Acceso a archivos".
-2. Antimalware: servicio, punto del flujo (antes de guardar en S3 y antes del envío por SFTP) y qué ocurre ante un archivo infectado.
-3. WAF: confirmar que no existe y plan para incluirlo.
-4. VPN: lista completa de destinos y puertos (VIGIA 4443 y SFTP a GoAnywhere) y confirmación de que no habrá otros.
-5. Confirmación escrita de que no hay ruta ni credencial hacia el IBM i-Core.
-6. Retención específica de los resultados de VIGIA y cómo se eliminan.
-7. Región de DigitalOcean; lista formal de subprocesadores; datos que reciben Sentry, Google y OpenAI; si los documentos de Colfondos pasan por IA y si se puede desactivar.
-8. Llaves por cliente o llaves administradas por el cliente (SSE-KMS); cifrado de discos de servidores; aprobación formal de los procedimientos de llaves.
-9. Retención de documentos de Colfondos, retención de copias de DigitalOcean y procedimiento de eliminación con certificado al terminar el contrato.
-10. Aclarar las inconsistencias de la sección 2 y entregar las secciones 2.5 y 4.2, el plan de corrección de las 26 alertas altas de Brakeman y el informe de pentest.
+9. Retención de documentos y respaldos, y eliminación al terminar el contrato
+   SÍ, parcialmente (1.2 y 7.2).
+   - Respaldos de la base en S3: 7 días (diarios), 28 días (semanales) y 180 días (mensuales).
+   - Bitácoras: 12 meses en línea y luego archivo permanente.
+   - No indica retención de documentos ni cómo se eliminan al terminar el contrato.
