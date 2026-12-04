@@ -42,9 +42,9 @@
 <text x="780.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Notificaciones</text>
 <rect x="885" y="355" width="270" height="28" rx="14" fill="#EAF2FB" stroke="#7FA7D1" stroke-width="1.5"/>
 <text x="1020.0" y="373" font-size="12" font-weight="bold" fill="#16324F" text-anchor="middle">Identidad y permisos (Graph)</text>
-<rect x="290" y="398" width="865" height="46" rx="8" fill="#FFF9E6" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="722" y="419" font-size="13" font-weight="bold" fill="#7A5C00" text-anchor="middle">Motor de procesos – por definir tras aprobar la propuesta</text>
-<text x="722" y="436" font-size="12" font-weight="normal" fill="#7A5C00" text-anchor="middle">Opciones libres: Flowable (BPMN visual) · motor propio NestJS · Temporal</text>
+<rect x="290" y="398" width="865" height="46" rx="8" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="722" y="419" font-size="13" font-weight="bold" fill="#16324F" text-anchor="middle">Motor de procesos propio (NestJS)</text>
+<text x="722" y="436" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Flujos y estados de cada caso · tareas y asignación por rol · bandejas de trabajo · tiempos (SLA) · histórico</text>
 <rect x="275" y="490" width="400" height="100" rx="8" fill="#EAF7EE" stroke="#2E7D4F" stroke-width="1.5"/>
 <text x="475.0" y="514" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Capa de acceso a datos e integración CORE</text>
 <text x="475.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Puerta única a AS400 y PostgreSQL · permisos por consumidor</text>
@@ -229,5 +229,5 @@
 <text x="1000" y="1011" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• MFA y tiempo de sesión desde Entra ID / Keycloak · auditoría de inicios de sesión</text>
 <text x="1000" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Pruebas de seguridad (pentest) y escaneo de vulnerabilidades en el pipeline</text>
 <text x="1000" y="1053" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Nada expuesto a internet: acceso solo por red interna con reglas Fortinet</text>
-<text x="1890" y="1112" font-size="11" font-weight="normal" fill="#7B8794" text-anchor="end" font-style="italic">Borrador para validación · v3 · 04/12/2026</text>
+<text x="1890" y="1112" font-size="11" font-weight="normal" fill="#7B8794" text-anchor="end" font-style="italic">Borrador para validación · v4 · 04/12/2026</text>
 </svg>
