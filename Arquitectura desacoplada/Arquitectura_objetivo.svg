@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1100" viewBox="0 0 1920 1100" font-family="Arial, Liberation Sans, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1120" viewBox="0 0 1920 1120" font-family="Arial, Liberation Sans, Helvetica, sans-serif">
 <defs>
 <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
 <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
 </defs>
-<rect width="1920" height="1100" fill="#F7F9FC"/>
+<rect width="1920" height="1120" fill="#F7F9FC"/>
 <text x="30" y="46" font-size="28" font-weight="bold" fill="#16324F" text-anchor="start">Arquitectura objetivo – Plataforma de procesos</text>
 <text x="30" y="72" font-size="15" font-weight="normal" fill="#52606D" text-anchor="start">Arquitectura desacoplada · Software libre · Solo usuarios internos · Sin exposición a internet</text>
 <rect x="30" y="330" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#52606D" stroke-width="1.5"/>
@@ -45,21 +45,24 @@
 <rect x="290" y="398" width="865" height="46" rx="8" fill="#FFF9E6" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="722" y="419" font-size="13" font-weight="bold" fill="#7A5C00" text-anchor="middle">Motor de procesos – por definir tras aprobar la propuesta</text>
 <text x="722" y="436" font-size="12" font-weight="normal" fill="#7A5C00" text-anchor="middle">Opciones libres: Flowable (BPMN visual) · motor propio NestJS · Temporal</text>
-<rect x="275" y="490" width="260" height="100" rx="8" fill="#EAF7EE" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="405.0" y="514" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Servicio de integración CORE</text>
-<text x="405.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">NestJS · capa anticorrupción</text>
-<text x="405.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">única interfaz con el AS400</text>
-<rect x="560" y="490" width="200" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
-<text x="660.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Workers asíncronos</text>
-<text x="660.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Transacciones pesadas</text>
-<text x="660.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">en segundo plano</text>
-<rect x="785" y="490" width="170" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
-<text x="870.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">RabbitMQ</text>
-<text x="870.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Mensajería</text>
-<text x="870.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">asíncrona</text>
-<rect x="980" y="490" width="190" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
-<text x="1075.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Redis</text>
-<text x="1075.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Caché · sesiones BFF</text>
+<rect x="275" y="490" width="400" height="100" rx="8" fill="#EAF7EE" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="475.0" y="514" font-size="15" font-weight="bold" fill="#1B5E37" text-anchor="middle">Capa de acceso a datos e integración CORE</text>
+<text x="475.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Puerta única a AS400 y PostgreSQL · permisos por consumidor</text>
+<text x="475.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Cola de concurrencia · límite de registros · cancelación</text>
+<text x="475.0" y="568" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Pools por motor · telemetría · usuario en cada operación</text>
+<rect x="690" y="490" width="165" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="772.5" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Workers asíncronos</text>
+<text x="772.5" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Transacciones</text>
+<text x="772.5" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">pesadas en</text>
+<text x="772.5" y="568" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">segundo plano</text>
+<rect x="870" y="490" width="145" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="942.5" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">RabbitMQ</text>
+<text x="942.5" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Mensajería</text>
+<text x="942.5" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">asíncrona</text>
+<rect x="1030" y="490" width="140" height="100" rx="8" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1100.0" y="514" font-size="15" font-weight="bold" fill="#16324F" text-anchor="middle">Redis</text>
+<text x="1100.0" y="534" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Caché</text>
+<text x="1100.0" y="551" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">sesiones BFF</text>
 <rect x="275" y="630" width="895" height="135" rx="8" fill="#FFFFFF" stroke="#6B4FA0" stroke-width="1.5"/>
 <text x="290" y="654" font-size="15" font-weight="bold" fill="#4A2F7A" text-anchor="start">Observabilidad (software libre)</text>
 <rect x="290" y="670" width="140" height="28" rx="14" fill="#F1ECFA" stroke="#A58FD0" stroke-width="1.5"/>
@@ -91,7 +94,7 @@
 <text x="1352.5" y="454" font-size="15" font-weight="bold" fill="#1F2933" text-anchor="middle">AS400 · IBM i (CORE)</text>
 <text x="1352.5" y="474" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Fuente principal de la información</text>
 <text x="1352.5" y="491" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">DB2 for i · programas · sin cambios</text>
-<text x="1352.5" y="508" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Solo vía Servicio de integración</text>
+<text x="1352.5" y="508" font-size="12" font-weight="normal" fill="#3E4C59" text-anchor="middle">Solo vía capa de acceso a datos</text>
 <rect x="1540" y="95" width="355" height="215" rx="14" fill="#F4F8FF" stroke="#0F6CBD" stroke-width="2"/>
 <text x="1554" y="119" font-size="15" font-weight="bold" fill="#0F4C8A" text-anchor="start">Microsoft (nube)</text>
 <rect x="1560" y="135" width="315" height="160" rx="8" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="1.5"/>
@@ -143,19 +146,19 @@
 <path d="M 400,455 L 400,487" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
 <circle cx="420" cy="471" r="11" fill="#2E7D4F"/>
 <text x="420" y="475.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
-<path d="M 870,455 L 870,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
-<rect x="878.3" y="461" width="53.4" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="905.0" y="474" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">eventos</text>
-<path d="M 785,540 L 763,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
-<path d="M 560,540 L 538,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
-<circle cx="549" cy="500" r="11" fill="#C0392B"/>
-<text x="549" y="504.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
-<path d="M 1075,455 L 1075,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
-<rect x="1089.5" y="461" width="41.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="1110.0" y="474" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">caché</text>
-<path d="M 1170,385 L 1212,365" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
-<rect x="1177.7" y="340" width="28.6" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
-<text x="1192.0" y="353" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">SQL</text>
+<path d="M 942,455 L 942,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="915.3" y="454" width="53.4" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="942.0" y="467" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">eventos</text>
+<path d="M 870,540 L 858,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<path d="M 690,540 L 678,540" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<circle cx="683" cy="500" r="11" fill="#C0392B"/>
+<text x="683" y="504.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<path d="M 1100,455 L 1100,487" fill="none" stroke="#2F5D8A" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="1079.5" y="454" width="41.0" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1100.0" y="467" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">caché</text>
+<path d="M 640,490 L 640,478 L 1195,478 L 1195,360 L 1212,360" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
+<rect x="718.9" y="467" width="202.20000000000002" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="820.0" y="480" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">SQL: parametrización y permisos</text>
 <path d="M 330,590 L 330,602 L 1185,602 L 1185,495 L 1212,495" fill="none" stroke="#2E7D4F" stroke-width="2" marker-end="url(#ae)"/>
 <rect x="512.1" y="591" width="375.8" height="17" rx="4" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
 <text x="700.0" y="604" font-size="11" font-weight="normal" fill="#3E4C59" text-anchor="middle">En línea: consultas y transacciones (DB2 for i / programas)</text>
@@ -211,17 +214,20 @@
 <text x="60" y="1011" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Peticiones: Front → BFF (cookie segura) → API Gateway (token) → servicios de dominio.</text>
 <circle cx="42" cy="1027" r="11" fill="#2E7D4F"/>
 <text x="42" y="1031.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="60" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Consultas y transacciones en línea al CORE solo a través del servicio de integración.</text>
+<text x="60" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Consultas y transacciones al AS400 y a PostgreSQL solo a través de la capa de acceso a datos.</text>
 <circle cx="42" cy="1048" r="11" fill="#C0392B"/>
 <text x="42" y="1052.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
 <text x="60" y="1053" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Transacciones pesadas: RabbitMQ → workers en segundo plano; el avance llega al usuario por WebSocket.</text>
 <circle cx="42" cy="1069" r="11" fill="#2E7D4F"/>
 <text x="42" y="1073.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
 <text x="60" y="1074" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Archivos por lotes al AS400 a través de GoAnywhere (SFTP).</text>
+<circle cx="42" cy="1090" r="11" fill="#C0392B"/>
+<text x="42" y="1094.5" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="60" y="1095" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">Tableros, bots, IA y procesos programados (futuro): consumen datos solo por el API Gateway → capa de acceso a datos.</text>
 <text x="1000" y="965" font-size="14" font-weight="bold" fill="#16324F" text-anchor="start">Seguridad transversal:</text>
 <text x="1000" y="990" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• TLS en todas las conexiones y mTLS entre servicios · cifrado en reposo</text>
 <text x="1000" y="1011" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• MFA y tiempo de sesión desde Entra ID / Keycloak · auditoría de inicios de sesión</text>
 <text x="1000" y="1032" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Pruebas de seguridad (pentest) y escaneo de vulnerabilidades en el pipeline</text>
 <text x="1000" y="1053" font-size="12.5" font-weight="normal" fill="#1F2933" text-anchor="start">• Nada expuesto a internet: acceso solo por red interna con reglas Fortinet</text>
-<text x="1890" y="1090" font-size="11" font-weight="normal" fill="#7B8794" text-anchor="end" font-style="italic">Borrador para validación · 03/12/2026</text>
+<text x="1890" y="1112" font-size="11" font-weight="normal" fill="#7B8794" text-anchor="end" font-style="italic">Borrador para validación · v3 · 04/12/2026</text>
 </svg>
