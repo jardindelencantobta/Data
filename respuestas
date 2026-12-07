@@ -1,41 +1,59 @@
-RESPUESTA: ¿El "Informe de evidencias de controles - HandelBay para Colfondos - V1" responde las preguntas?
+# Informe de validación – Respuestas de HandelBay sobre arquitectura y seguridad
 
-1. Validación de archivos cargados por proveedores (componente, lista blanca, MIME/firma, servidor, tamaño, registro de rechazos)
-   NO.
+7 de diciembre de 2026
 
-2. Análisis de malware (servicio, punto del flujo, qué pasa si detecta un archivo infectado)
-   NO.
+Documento revisado: "Respuestas a Colfondos – Arquitectura y seguridad de la integración" (versión 1.0, 04/12/2026).
 
-3. WAF delante de la Web UI / Rails API
-   NO.
+## Resumen
 
-4. Tráfico que pasa por la VPN
-   SÍ, parcialmente. Indica que por la VPN IPsec pasa la consulta a VIGIA por HTTPS a una IP privada, puerto 4443, con verificación de IP de origen y huella TLS fijada (secciones 8.2 y Anexo A.2). No menciona el SFTP a GoAnywhere ni confirma que no habrá otros destinos o puertos.
+El documento responde 7 de las 9 preguntas y 2 de forma parcial. Dice responder "ocho preguntas": la pregunta 9 no tiene sección propia.
 
-5. Confirmación de que HandelBay no tiene ruta ni credencial hacia el IBM i-Core
-   NO.
+| # | Pregunta | ¿Responde? | Qué hace falta |
+| --- | --- | --- | --- |
+| 1 | Validación de archivos cargados | Sí | Evidencia de la configuración |
+| 2 | Análisis de malware | Sí | Evidencia de ClamAV en operación; aclarar el envío de documentos a Colfondos |
+| 3 | WAF | Sí | Evidencia de Cloudflare WAF |
+| 4 | Tráfico por la VPN | Parcial | Aclarar si pasa o no el SFTP a GoAnywhere; puerto por definir |
+| 5 | Sin acceso al IBM i-Core | Sí | Nada |
+| 6 | Datos a VIGIA, auditoría y retención | Sí | Nada |
+| 7 | Proveedores de nube, regiones y subprocesadores | Sí | Nombre del servicio de correo transaccional |
+| 8 | Llaves AES-256 | Sí | Nada (no hay llaves por cliente) |
+| 9 | Retención de documentos y backups, y eliminación al terminar el contrato | Parcial | Retención de documentos y procedimiento de eliminación de documentos y backups |
 
-6. Datos enviados a VIGIA, qué se guarda, retención y quién lo ve
-   SÍ, parcialmente.
-   - Datos enviados: token, origen, cadena de búsqueda (identificación o nombre del tercero), indicador y porcentaje de coincidencia (75–100); de 1 a 10 filas por consulta; solo lectura (8.2 y Anexo A.2).
-   - Qué se guarda: cabecera y coincidencias de la consulta, con historial y PDF; en los logs, token, NIT, usuario y datos del tercero quedan enmascarados (1.1 y 8.2).
-   - Quién lo ve: usuarios comprador o dual de empresas con el módulo VIGIA activo (8.2); el detalle y el PDF solo el Oficial de cumplimiento (5.3).
-   - Retención: no indica una específica para VIGIA; aplica la general de bitácoras: 12 meses en línea y luego archivo permanente (1.2).
+## Detalle por pregunta
 
-7. Componentes en DigitalOcean y AWS, regiones y subprocesadores
-   SÍ, parcialmente (7.1 y 7.2).
-   - DigitalOcean: aplicación, PostgreSQL, Redis, Sidekiq, archivos subidos y copias automáticas del servidor. No indica la región.
-   - AWS S3: respaldos de la base en us-east-1 (N. Virginia) y archivos privados de proveedores en us-east-2 (Ohio).
-   - Otros proveedores: Microsoft Entra ID, Sentry (EE. UU.), Google y OpenAI (IA para extraer datos de documentos y facturas).
+**1. Validación de archivos cargados — Sí.**
+Valida en dos capas: Web UI y Rails API; el servidor decide. Lista blanca: pdf, jpg, jpeg, png, doc, docx, xls, xlsx, ppt, pptx, txt (documentos legales solo PDF e imágenes). Valida el tipo real por la firma del archivo, límite de 25 MB, y cada rechazo queda en la bitácora con usuario, empresa, archivo, motivo, IP y fecha.
+Hace falta: evidencia (configuración o captura de un rechazo registrado).
 
-8. AES-256: quién administra las llaves y si hay llaves por cliente
-   SÍ, parcialmente (3.2 y 3.3).
-   - S3 usa SSE-S3: las llaves las administra AWS.
-   - Secretos de la aplicación: archivo cifrado (AES-128-GCM) con llave maestra en un directorio del servidor.
-   - No indica llaves por cliente.
+**2. Análisis de malware — Sí.**
+ClamAV en la infraestructura de HandelBay, con firmas automáticas. Analiza antes de guardar en S3. Si detecta un archivo infectado: rechaza la carga, lo pasa a cuarentena aislada, registra la alerta y notifica al equipo de seguridad de HandelBay.
+Hace falta: evidencia de ClamAV en operación; aclarar si se notifica también a Colfondos. El documento dice que no está contemplado el envío de documentos a Colfondos, por lo que no responde el punto "antes de que Sidekiq transfiera por SFTP".
 
-9. Retención de documentos y respaldos, y eliminación al terminar el contrato
-   SÍ, parcialmente (1.2 y 7.2).
-   - Respaldos de la base en S3: 7 días (diarios), 28 días (semanales) y 180 días (mensuales).
-   - Bitácoras: 12 meses en línea y luego archivo permanente.
-   - No indica retención de documentos ni cómo se eliminan al terminar el contrato.
+**3. WAF — Sí.**
+Cloudflare WAF delante de la Web UI y la Rails API, con Managed Ruleset, OWASP Core Rule Set, límite de peticiones, gestión de bots, protección DDoS y TLS seguro.
+Hace falta: evidencia de la configuración. El informe de evidencias anterior indicaba tráfico directo de internet al servidor, sin WAF.
+
+**4. Tráfico por la VPN — Parcial.**
+La tabla indica dos flujos: VIGIA por HTTPS, puerto 4443, y GoAnywhere por SFTP con puerto "por definir". Confirma que no habrá otros destinos ni puertos.
+Hace falta: aclarar la contradicción. El mismo documento dice después que la VPN es exclusiva para VIGIA y que no contempla envío de documentos, y en la pregunta 5 dice que el único sistema de Colfondos con que se comunica es VIGIA. Si el SFTP a GoAnywhere aplica, falta el puerto.
+
+**5. Sin acceso al IBM i-Core — Sí.**
+Confirma por escrito que HandelBay no tiene ruta, conexión, integración ni credencial hacia el IBM i-Core.
+Hace falta: nada.
+
+**6. Datos a VIGIA, auditoría y retención — Sí.**
+Envía token, origen, criterio de búsqueda (identificación o nombre del tercero), indicador y porcentaje de coincidencia (75–100 %); solo lectura. Guarda encabezado, coincidencias, historial y PDF; datos sensibles enmascarados en los logs. Lo ven los compradores de Colfondos con el módulo activo; el detalle y el PDF solo el oficial de cumplimiento. Retención: vigencia del contrato más 60 días, entrega en CSV o JSON y eliminación; bitácoras al menos 1 año.
+Hace falta: nada.
+
+**7. Proveedores de nube, regiones y subprocesadores — Sí.**
+DigitalOcean en Nueva York (aplicación, PostgreSQL, Redis, Sidekiq y copias); AWS S3 us-east-1 (respaldos) y us-east-2 (archivos de proveedores). Subprocesadores: DigitalOcean, AWS, Google y OpenAI (IA sobre documentos y facturas), Sentry, Cloudflare y un servicio de correo transaccional.
+Hace falta: el nombre del servicio de correo transaccional (aparece "por validar").
+
+**8. Llaves AES-256 — Sí.**
+AWS administra y rota las llaves de S3 (SSE-S3); los secretos de la aplicación están en un archivo cifrado con llave maestra fuera del código; solo el CTO y DevOps senior las administran, con MFA; rotación al menos cada 12 meses. No hay llaves por cliente: el cifrado es de plataforma y los datos se separan de forma lógica por organización.
+Hace falta: nada.
+
+**9. Retención de documentos y backups, y eliminación al terminar el contrato — Parcial.**
+No tiene sección propia. Solo indica la retención de los respaldos de la base (7, 28 y 180 días, en la pregunta 7) y la de los resultados de VIGIA (contrato más 60 días y eliminación, en la pregunta 6).
+Hace falta: retención de los documentos cargados por proveedores, retención de las copias automáticas de DigitalOcean, y el procedimiento de eliminación de documentos y respaldos al terminar el contrato (con certificado de borrado).
