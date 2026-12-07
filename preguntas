@@ -1,4 +1,5 @@
-hola quiero que validemos el archivo que esta dentro del git informe de evidencias de controles - handelbay para colfondos -V1.pdf y revisar si dentro de esta documentacion se pueden resolver la siguientes preguntas
+hola quiero que validemos el archivo que esta dentro del git de nombre Respuestas a Colfondos - Arquitectura y seguridad de la integración.pdf y revisar si dentro de esta documentacion se pueden resolver 
+la siguientes preguntas
 
 
 
@@ -12,3 +13,6 @@ hola quiero que validemos el archivo que esta dentro del git informe de evidenci
 7.	El diagrama dice "DigitalOcean / AWS": ¿qué componentes están en cada proveedor y en qué región? ¿Qué subprocesadores tienen acceso a los datos?
 8.	AES-256: ¿quién administra las llaves? ¿Hay llaves por cliente?
 9.	"Documentos y backups": ¿cuánto se retienen los documentos y backups de Colfondos y cómo se eliminan al terminar el contrato?
+
+
+genera tu informe en un documento indicando si o no y que hace falta
