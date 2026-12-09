@@ -57,3 +57,28 @@ Hace falta: nada.
 **9. Retención de documentos y backups, y eliminación al terminar el contrato — Parcial.**
 No tiene sección propia. Solo indica la retención de los respaldos de la base (7, 28 y 180 días, en la pregunta 7) y la de los resultados de VIGIA (contrato más 60 días y eliminación, en la pregunta 6).
 Hace falta: retención de los documentos cargados por proveedores, retención de las copias automáticas de DigitalOcean, y el procedimiento de eliminación de documentos y respaldos al terminar el contrato (con certificado de borrado).
+
+## Cuerpo de correo para Ciberseguridad
+
+Asunto: Revisión de las respuestas de HandelBay – Arquitectura y seguridad de la integración
+
+Buen día, equipo de Ciberseguridad:
+
+Adjunto el documento "Respuestas a Colfondos – Arquitectura y seguridad de la integración" (versión 1.0 del 04/12/2026), enviado por HandelBay como respuesta a las preguntas planteadas en la sesión del 17/11/2026. También adjunto nuestro informe de validación de esas respuestas.
+
+En la validación encontramos que el documento responde 7 de las 9 preguntas y 2 de forma parcial. Los puntos que requieren su atención son:
+
+1. VPN (pregunta 4): el documento se contradice. La tabla incluye SFTP hacia GoAnywhere con puerto por definir, pero más adelante indica que la VPN es exclusiva para VIGIA y que no contempla envío de documentos.
+2. Retención y eliminación (pregunta 9): no se indica la retención de los documentos cargados por proveedores ni de las copias automáticas de DigitalOcean, ni el procedimiento de eliminación con certificado de borrado al terminar el contrato.
+3. Validación de archivos, antimalware (ClamAV) y WAF (Cloudflare) (preguntas 1 a 3): se responden, pero sin evidencias. El informe de evidencias anterior indicaba que no había WAF y no mencionaba antimalware.
+4. Subprocesadores (pregunta 7): el servicio de correo transaccional aparece "por validar". Además, Google y OpenAI procesan el contenido de documentos y facturas con IA.
+5. Llaves de cifrado (pregunta 8): el cifrado es de plataforma, administrado por AWS, sin llaves por cliente.
+
+Les solicitamos revisar las respuestas e indicarnos si son suficientes desde el punto de vista de seguridad, o qué evidencias o aclaraciones adicionales debemos pedirle a HandelBay.
+
+Quedo atento(a) a sus comentarios.
+
+Cordialmente,
+
+[Nombre]
+[Cargo]
