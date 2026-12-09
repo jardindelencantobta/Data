@@ -1,21 +1,5 @@
-hola quiero que validemos el archivo que esta dentro del git de nombre Respuestas a Colfondos - Arquitectura y seguridad de la integración.pdf y revisar si dentro de esta documentacion se pueden resolver 
-la siguientes preguntas
-
-
-
-
-1.	¿Qué componente (Web UI, Rails API u otro) valida los archivos cargados por proveedores? Indicar: lista blanca de extensiones, validación del tipo real (MIME / firma del archivo), validación del lado servidor, límite de tamaño y qué queda registrado cuando se rechaza un archivo.
-2.	El diagrama no muestra qué aplicación y/o herramienta realiza análisis de malware. ¿Qué servicio lo realiza, en qué punto del flujo (antes de guardar en S3 y antes de que Jobs Sidekiq lo transfiera por SFTP a Colfondos) y qué ocurre si detecta un archivo infectado (cuarentena, alerta, a quién se notifica)?
-3.	¿Existe un WAF delante de la Web UI / Rails API? ¿Cuál y con qué reglas?
-4.	¿Qué tráfico pasa por la VPN? (según diagrama: SFTP a GoAnywhere y REST a Vigia). Confirmar que no habrá otros destinos ni puertos.
-5.	Confirmar por escrito que HandelBay no tiene ninguna ruta ni credencial de acceso al IBM i-Core.
-6.	¿Qué datos se envían a Vigia y qué se guarda en "Auditoría y trazabilidad" (resultado de la consulta)? ¿Cuánto tiempo se retiene y quién puede verlo?
-7.	El diagrama dice "DigitalOcean / AWS": ¿qué componentes están en cada proveedor y en qué región? ¿Qué subprocesadores tienen acceso a los datos?
-8.	AES-256: ¿quién administra las llaves? ¿Hay llaves por cliente?
-9.	"Documentos y backups": ¿cuánto se retienen los documentos y backups de Colfondos y cómo se eliminan al terminar el contrato?
-
-
-genera tu informe en un documento indicando si o no y que hace falta
-
-
-Al final necesito un cuerpo de correo ya que voy a enviar ese archivo al área de ciber seguridad solicitando la revision de las respñuestas generadas en la sesion del día 2026-11-17
+Respecto a los controles de seguridad mencionados en el documento (Respuestas a Colfondos - Arquitectura y seguridad de la integración) 
+para lista blanca de archivos, análisis de malware, WAF y llaves de cifrado, 
+¿podrían confirmar si los parámetros descritos corresponden a configuraciones ya implementadas para el ambiente de Colfondos
+o si corresponden a configuraciones generales de la plataforma? En caso de aplicar para Colfondos, 
+agradeceríamos indicar cuáles son los parámetros configurados para cada uno de estos controles.
