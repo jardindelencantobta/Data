@@ -1,12 +1,4 @@
-Respecto a los controles de seguridad mencionados en el documento (Respuestas a Colfondos - Arquitectura y seguridad de la integración) 
-para lista blanca de archivos, análisis de malware, WAF y llaves de cifrado, 
-¿podrían confirmar si los parámetros descritos corresponden a configuraciones ya implementadas para el ambiente de Colfondos
-o si corresponden a configuraciones generales de la plataforma? En caso de aplicar para Colfondos, 
-agradeceríamos indicar cuáles son los parámetros configurados para cada uno de estos controles.
-
-
-
-Microsoft Teams meeting
-Join: https://teams.microsoft.com/meet/2944103309571916?p=2uHyY4jHKclw62onI4
-Meeting ID: 294 410 330 957 191 6
-Passcode: Gy9if9QG
+quiero que revises el archivo Casos_Proyecto.xlsx el cual tiene dos hojas, en la primera tiene los casos originales y tiene una columna de nombre "Estado", vamos a revisar solamente las filas que tengan en esa columna el 
+estado de pendiente o standby, el nombre de esta hoja es Hoja 1, vamos a revisar la información de las columnas "Nombre del caso"	y "Descripción detallada del caso", contra la segunda hoja que se encuentra en el mismo 
+archivo de nombre JIRA, en la columna "Observaciones", inicialmente vamos a comparar la infomración de observaciones con los campos de nombre del caso y descripcion detalklada del caso y luego por la columna ID de hoja 1 
+contra Id Seguimiento de la hoja JIRA, en caso de que no haya nada de comparacion y aun hacen falta casos de la hoja 1 por registrar vas a registrarlo en la hoja de respuestas 
